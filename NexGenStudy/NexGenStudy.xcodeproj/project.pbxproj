@@ -1,0 +1,261 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A001 /* NexGenStudyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F001 /* NexGenStudyApp.swift */; };
+		A002 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F002 /* AppState.swift */; };
+		A003 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F003 /* Models.swift */; };
+		A004 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F004 /* APIService.swift */; };
+		A005 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F005 /* AuthManager.swift */; };
+		A006 /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F006 /* KeychainManager.swift */; };
+		A007 /* StorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F007 /* StorageService.swift */; };
+		A008 /* PromptEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F008 /* PromptEngine.swift */; };
+		A009 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F009 /* ContentView.swift */; };
+		A010 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F010 /* MainTabView.swift */; };
+		A011 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F011 /* HomeView.swift */; };
+		A012 /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F012 /* SavedView.swift */; };
+		A013 /* ToolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F013 /* ToolView.swift */; };
+		A014 /* ToolFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F014 /* ToolFormView.swift */; };
+		A015 /* OutputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F015 /* OutputView.swift */; };
+		A016 /* FlashcardOutputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F016 /* FlashcardOutputView.swift */; };
+		A017 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F017 /* AuthView.swift */; };
+		A018 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F018 /* SettingsView.swift */; };
+		A019 /* UpgradeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F019 /* UpgradeView.swift */; };
+		A020 /* SharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F020 /* SharedComponents.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F001 /* NexGenStudyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NexGenStudyApp.swift; sourceTree = "<group>"; };
+		F002 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		F003 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		F004 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
+		F005 /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
+		F006 /* KeychainManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManager.swift; sourceTree = "<group>"; };
+		F007 /* StorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageService.swift; sourceTree = "<group>"; };
+		F008 /* PromptEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptEngine.swift; sourceTree = "<group>"; };
+		F009 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F010 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		F011 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		F012 /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
+		F013 /* ToolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolView.swift; sourceTree = "<group>"; };
+		F014 /* ToolFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolFormView.swift; sourceTree = "<group>"; };
+		F015 /* OutputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputView.swift; sourceTree = "<group>"; };
+		F016 /* FlashcardOutputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardOutputView.swift; sourceTree = "<group>"; };
+		F017 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		F018 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F019 /* UpgradeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpgradeView.swift; sourceTree = "<group>"; };
+		F020 /* SharedComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedComponents.swift; sourceTree = "<group>"; };
+		FAPP /* NexGenStudy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NexGenStudy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BFRAM = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		GMAIN = {
+			isa = PBXGroup;
+			children = (
+				GAPP,
+				GMODELS,
+				GSERVICES,
+				GVIEWS,
+				GPRODUCTS,
+			);
+			sourceTree = "<group>";
+		};
+		GPRODUCTS = {
+			isa = PBXGroup;
+			children = (FAPP,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		GAPP = {
+			isa = PBXGroup;
+			children = (F001, F002,);
+			name = App;
+			sourceTree = "<group>";
+		};
+		GMODELS = {
+			isa = PBXGroup;
+			children = (F003,);
+			name = Models;
+			sourceTree = "<group>";
+		};
+		GSERVICES = {
+			isa = PBXGroup;
+			children = (F004, F005, F006, F007, F008,);
+			name = Services;
+			sourceTree = "<group>";
+		};
+		GVIEWS = {
+			isa = PBXGroup;
+			children = (F009, F010, F011, F012, F013, F014, F015, F016, F017, F018, F019, F020,);
+			name = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		TTARGET = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BCLLIST;
+			buildPhases = (BSOURCES, BFRAM, BRES,);
+			buildRules = ();
+			dependencies = ();
+			name = NexGenStudy;
+			productName = NexGenStudy;
+			productReference = FAPP;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PPROJECT = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					TTARGET = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = BPROJCL;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = GMAIN;
+			productRefGroup = GPRODUCTS;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (TTARGET,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BRES = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BSOURCES = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A001, A002, A003, A004, A005, A006, A007, A008,
+				A009, A010, A011, A012, A013, A014, A015, A016,
+				A017, A018, A019, A020,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		BCDBG = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.corverxis.nexgenstudy";
+				PRODUCT_NAME = NexGenStudy;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BCREL = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.corverxis.nexgenstudy";
+				PRODUCT_NAME = NexGenStudy;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BPDEBUG = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		BPRELEASE = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		BCLLIST = {
+			isa = XCConfigurationList;
+			buildConfigurations = (BCDBG, BCREL,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BPROJCL = {
+			isa = XCConfigurationList;
+			buildConfigurations = (BPDEBUG, BPRELEASE,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = PPROJECT;
+}
