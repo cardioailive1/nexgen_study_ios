@@ -51,3 +51,12 @@ struct Tool: Codable, Identifiable, Equatable {
 struct ToolCatalog: Codable, Equatable {
     let tools: [Tool]
 }
+
+// Navigation identity is by id; the synthesised `Equatable` above stays for tests.
+extension Tool: Hashable {
+    func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}
+
+extension SubTool: Hashable {
+    func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}
