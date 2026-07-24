@@ -3,6 +3,7 @@ import SwiftUI
 /// Root of the Tools tab: a grid of every catalog tool.
 struct ToolGridView: View {
     @EnvironmentObject private var authManager: AuthenticationManager
+    @StateObject private var usage = UsageViewModel()
     private let tools = DIContainer.shared.catalog.tools
 
     private let columns = [GridItem(.flexible(), spacing: Spacing.lg),
@@ -24,15 +25,11 @@ struct ToolGridView: View {
             .background(AppColor.backgroundGradient.ignoresSafeArea())
             .navigationTitle("Study Tools")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        Task { await authManager.signOut() }
-                    } label: {
-                        Image(systemName: "rectangle.portrait.and.arrow.right")
-                    }
-                    .tint(AppColor.accent)
+                ToolbarItem(placement: .topBarLeading) {
+                    UsagePill(snapshot: usage.snapshot)
                 }
             }
+            .task { await usage.refresh() }
             .navigationDestination(for: Tool.self) { tool in
                 SubToolListView(tool: tool)
             }
