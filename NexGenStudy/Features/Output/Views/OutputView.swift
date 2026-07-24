@@ -6,6 +6,7 @@ struct OutputView: View {
 
     @State private var showXAI = false
     @State private var copied = false
+    @State private var shareItem: ShareItem?
 
     var body: some View {
         ScrollView {
@@ -19,6 +20,36 @@ struct OutputView: View {
         .background(AppColor.backgroundGradient.ignoresSafeArea())
         .navigationTitle("Output")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button { export(.pdf) } label: { Label("Export PDF", systemImage: "doc.richtext") }
+                    Button { export(.word) } label: { Label("Export Word", systemImage: "doc.text") }
+                    if result.tool == "slides" {
+                        Button { export(.pptx) } label: { Label("Export PowerPoint", systemImage: "rectangle.on.rectangle") }
+                    }
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                }
+                .tint(AppColor.accent)
+            }
+        }
+        .sheet(item: $shareItem) { item in
+            ShareSheet(items: [item.url])
+        }
+    }
+
+    private enum ExportFormat { case pdf, word, pptx }
+
+    private func export(_ format: ExportFormat) {
+        let title = result.subTool
+        let url: URL?
+        switch format {
+        case .pdf:  url = StudyExporter.pdf(title: title, markdown: fullText)
+        case .word: url = StudyExporter.word(title: title, markdown: fullText)
+        case .pptx: url = StudyPptxExporter.pptx(from: result.body)
+        }
+        if let url { shareItem = ShareItem(url: url) }
     }
 
     private var header: some View {
