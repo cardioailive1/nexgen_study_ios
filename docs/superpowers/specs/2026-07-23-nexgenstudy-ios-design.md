@@ -21,10 +21,11 @@ follow the sibling project `/Users/rishinandan/Documents/NexGen/NexGen-IOS`
 | Tool scope | All 10 tools, ~40 subtools, data-driven from a bundled catalog. |
 | Payments | StoreKit 2 in-app purchase, verified server-side by a new Express route. |
 | Outputs | Markdown + XAI block, flashcard deck, PDF/DOCX/PPTX export, file upload. |
+| Offline | Save generated outputs locally; browse them in a Saved tab. |
+| Navigation | Tab bar (Tools / Saved / Account), each tab an internal `NavigationStack`. |
 
 **Explicitly out of scope for v1:** Google/Microsoft OAuth, Sign in with Apple,
-response streaming, offline caching, iPad-specific layouts, widgets, push
-notifications, generation history browser.
+response streaming, iPad-specific layouts, widgets, push notifications.
 
 Omitting third-party social login is deliberate: App Store guideline 4.8 makes
 Sign in with Apple mandatory the moment any social login ships. Email/password
@@ -185,6 +186,16 @@ Running it is a deliberate, occasional act — when the web app gains a tool, re
 and commit the regenerated JSON. Keeping it out of the build avoids coupling the
 iOS build to the web repo's presence on disk.
 
+**Cross-check against the team app.** A parallel team build
+(`~/Downloads/NexGenStudy`) hand-codes the same tools in `PromptEngine.swift`
+(system prompts) and `ToolFormView.swift` (form fields, pickers, and prompt
+assembly). These are a cleaner, already-de-HTML-entitied second source. The
+converter's output is diffed against them so the catalog's prompts and field
+sets match a human-reviewed reference, not only the raw HTML. Two divergences are
+resolved in our favour deliberately: the team app ships **9 tools (it omits
+`clinical` / Nursing & Medicine)** — we keep all **10**; and the team hand-codes
+each form in Swift — we stay data-driven so the 10th tool is a data edit.
+
 The catalog is committed to the iOS repo. The script is a convenience for staying
 in sync, not a build dependency.
 
@@ -197,24 +208,33 @@ SplashScreenView (1.6s)
   └─ ContentView router on AuthenticationManager.state
        ├─ .unauthenticated      → AuthenticationView (sign in / sign up tabs)
        ├─ .mfaChallenge         → MFAView
-       └─ .authenticated        → MainView (NavigationStack)
+       └─ .authenticated        → MainTabView
+                                    ├─ Tools   → NavigationStack (grid → list → form → output)
+                                    ├─ Saved   → NavigationStack (saved list → output)
+                                    └─ Account → NavigationStack (settings)
 ```
 
-`MainView` stack:
+`MainTabView` has three tabs, matching the team app's shape (Tools / Saved /
+Account). Each tab owns its own `NavigationStack`.
+
+**Tools tab:**
 
 1. `ToolGridView` — 10 cards in a 2-column grid, each showing icon, title,
-   subtitle. Researcher-only tools carry a lock badge. Toolbar: usage pill (left),
-   settings gear (right).
+   subtitle. Researcher-only tools carry a lock badge.
 2. `SubToolListView` — the selected tool's subtools as a list.
 3. `ToolFormView` — fields rendered from the catalog, Generate button, Clear button.
 4. `OutputView` — pushed on success; markdown body, collapsible XAI section,
-   copy/export toolbar. Flashcard subtool pushes `FlashcardDeckView` instead.
+   copy / save / export toolbar. Flashcard subtool pushes `FlashcardDeckView`.
 
-The web app's top tab strip plus left sidebar collapses into grid → list →
-form drill-down. Same information hierarchy, adapted to one-handed phone use.
+**Saved tab:** `SavedListView` lists locally stored outputs newest-first; tapping
+one reopens it in `OutputView`. Swipe-to-delete; empty state when none.
 
-`UpgradeWallView` is presented as a sheet from any screen when the API returns a
-gated error. `SettingsView` is presented as a sheet from the gear.
+**Account tab:** `SettingsView` (profile, plan, MFA management, usage, sign out,
+delete account).
+
+The web app's top tab strip plus left sidebar collapses into grid → list → form
+drill-down inside the Tools tab. `UpgradeWallView` is presented as a sheet from
+any screen when the API returns a gated error.
 
 ---
 
@@ -395,6 +415,38 @@ in `word/document.xml`, and plain text/markdown/CSV/JSON directly. Extracted tex
 fills the associated textarea so the user can review and edit before generating —
 matching the web app, which only ever sends text.
 
+**Save.** `OutputView` carries a Save action that writes a `SavedOutput` (see §8a)
+to local storage, so any generation can be reopened offline from the Saved tab.
+
+---
+
+## 8a. Offline saved outputs
+
+Ported from the team app's `StorageService` / `SavedView`, which our plan
+originally lacked.
+
+`SavedOutput` — `Codable` record: `id` (UUID), `tool`, `subTool`, `title`,
+`content` (the full markdown, XAI included), `createdAt`.
+
+`SavedOutputStore` — persists an array in `UserDefaults` under one key, JSON
+`.iso8601` dates, newest-first, capped at 100 (oldest dropped past the cap).
+Methods: `save(_:)`, `loadAll() -> [SavedOutput]`, `delete(id:)`, `deleteAll()`.
+
+This is deliberately `UserDefaults`, not Core Data or files: the payload is a
+bounded list of small text blobs, and a store the whole app reads at launch is
+smaller than a database stack.
+
+> ponytail: UserDefaults list, hard cap 100. Move to a file or Core Data only if
+> saved outputs grow large or need querying.
+
+`SavedListView` (Saved tab) reads `loadAll()`, shows rows (title, tool, date),
+swipe-to-delete, and an empty state. Tapping a row pushes `OutputView` in
+read-only mode (no re-save, export still available). The title is the first
+markdown heading, or the tool label plus timestamp when there is no heading.
+
+**Test:** `SavedOutputStore` round-trips, enforces the 100-item cap, and deletes
+by id. Backed by a store pointed at a throwaway `UserDefaults(suiteName:)`.
+
 ---
 
 ## 9. Error handling
@@ -424,21 +476,48 @@ Unit tests only, XCTest, no UI tests:
 3. XAI splitter — marker present, absent, malformed/unclosed.
 4. Plan-gate mapping — each status code maps to the intended UI action.
 5. `DocumentTextExtractor` — DOCX XML stripping against a small fixture.
+6. `SavedOutputStore` — round-trip, 100-item cap, delete by id.
 
 ---
 
 ## 11. Phases
 
-| Phase | Deliverable |
-|---|---|
-| P0 | Xcode project, folder skeleton, design tokens, DI container, splash, app router |
-| P1 | Networking layer, auth services, sign in / sign up / MFA / forgot / reset, Keychain, refresh-retry |
-| P2 | Converter script, `ToolCatalog.json`, `PromptTemplate`, `ToolGridView` → `SubToolListView` → `ToolFormView` |
-| P3 | `AIAPIService.generate`, `OutputView`, markdown + XAI, usage pill |
-| P4 | Flashcard deck, PDF/DOCX/PPTX export, file upload extraction |
-| P5 | `apple-verify` backend route, StoreKit `SubscriptionManager`, `UpgradeWallView` |
-| P6 | Settings, MFA management, AI consent, privacy policy, data export, account deletion |
-| P7 | Assets, app icon, launch screen, App Store metadata, submission prep |
+| Phase | Deliverable | Status |
+|---|---|---|
+| P0 | Xcode project, folder skeleton, design tokens, DI container, splash, app router | **done** |
+| P1 | Networking layer, auth services, sign in / sign up / MFA / forgot / reset, Keychain, refresh-retry | **done** |
+| P2 | Converter script, `ToolCatalog.json` (10 tools), `PromptTemplate`, `ToolGridView` → `SubToolListView` → `ToolFormView` | planned |
+| P3 | `AIAPIService.generate`, `OutputView`, markdown + XAI, usage pill, `MainTabView` shell | planned |
+| P4 | Flashcard deck, PDF/DOCX/PPTX export, file upload extraction | planned |
+| P4.5 | `SavedOutput` + `SavedOutputStore` + Saved tab + Save action on output | planned |
+| P5 | `apple-verify` backend route, StoreKit `SubscriptionManager`, `UpgradeWallView` | planned |
+| P6 | Settings, MFA management, AI consent, privacy policy, data export, account deletion | planned |
+| P7 | Assets, app icon, launch screen, App Store metadata, submission prep | planned |
 
-P5 carries a backend dependency; the rest are self-contained. P4 and P6 are
-independent of each other and of P5.
+P0 and P1 are complete (16 commits, 61 tests). The `MainTabView` shell — replacing
+the P0 `ToolGridPlaceholderView` with the three-tab structure — lands in P3 once
+there is a real tool grid to host. P4.5 (offline saved) depends only on P3's
+`OutputView`. P5 carries the backend dependency; P4, P4.5, and P6 are otherwise
+independent.
+
+## 12. What we deliberately do NOT take from the team app
+
+The parallel team build (`~/Downloads/NexGenStudy`) is a useful reference but
+carries choices we reject:
+
+- **Stripe web checkout** (`UIApplication.open` to `buy.stripe.com` and hardcoded
+  `checkoutURL`). App Store guideline 3.1.1 rejects this for digital
+  subscriptions. We use StoreKit 2 (§7.1). Not negotiable for submission.
+- **9 tools** (omits `clinical`). We keep 10.
+- **Zero tests.** We keep the TDD suite.
+- **Password check of length only.** We enforce the server's full
+  upper/lower/digit rule client-side (§6.3).
+- **Exports and file upload advertised but unimplemented** (README lists PDF /
+  PPTX / upload; no exporter or file-picker code exists). We build them in P4.
+- **QR enrolment via an external image host** (`api.qrserver.com`). We render the
+  otpauth secret and let the user's authenticator app scan or hand-enter it,
+  keeping MFA enrolment free of a third-party network dependency.
+
+Bundle id stays `com.W9464NC4J7.nexgenstudy` for now (the team app uses
+`com.corverxis.nexgenstudy`); revisit before submission when the App Store Connect
+team is settled.
