@@ -42,15 +42,18 @@ final class ToolFormGenerationTests: XCTestCase {
     }
 
     func testGenerateSurfacesServerError() async {
+        // A non-gated server error surfaces inline; gated errors (403/429) raise
+        // the upgrade wall instead (see ToolFormGateTests).
         let service = StubAIService()
-        service.error = NetworkError.rateLimited("Daily generation limit reached.")
+        service.error = NetworkError.server(status: 500, message: "The server ran into a problem.")
         let vm = ToolFormViewModel(subTool: subTool(), service: service)
         vm.values["topic"] = "WW2"
 
         await vm.generate(tool: "notes")
 
         XCTAssertNil(vm.result)
-        XCTAssertEqual(vm.errorMessage, "Daily generation limit reached.")
+        XCTAssertEqual(vm.errorMessage, "The server ran into a problem.")
         XCTAssertFalse(vm.isGenerating)
+        XCTAssertFalse(vm.showUpgradeWall)
     }
 }

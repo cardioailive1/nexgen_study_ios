@@ -3,6 +3,7 @@ import SwiftUI
 /// Account tab. Full settings (MFA, privacy, delete account) arrive in P6.
 struct AccountView: View {
     @EnvironmentObject private var authManager: AuthenticationManager
+    @State private var showUpgrade = false
 
     var body: some View {
         NavigationStack {
@@ -24,6 +25,14 @@ struct AccountView: View {
                         Text(authManager.currentUser?.plan.displayName ?? "—")
                             .foregroundStyle(AppColor.accent)
                     }
+                    if authManager.currentUser?.plan == .trial {
+                        Button {
+                            showUpgrade = true
+                        } label: {
+                            Label("Upgrade", systemImage: "arrow.up.circle.fill")
+                                .foregroundStyle(AppColor.accent)
+                        }
+                    }
                 }
                 Section {
                     Button(role: .destructive) {
@@ -36,6 +45,9 @@ struct AccountView: View {
             .scrollContentBackground(.hidden)
             .background(AppColor.backgroundGradient.ignoresSafeArea())
             .navigationTitle("Account")
+            .sheet(isPresented: $showUpgrade) {
+                UpgradeWallView(message: nil)
+            }
         }
     }
 }

@@ -43,6 +43,9 @@ struct ToolFormView: View {
         .navigationDestination(item: $viewModel.result) { result in
             OutputRouterView(result: result)
         }
+        .sheet(isPresented: $viewModel.showUpgradeWall) {
+            UpgradeWallView(message: "This tool needs a higher plan, or you've hit today's limit.")
+        }
     }
 
     private func binding(for id: String) -> Binding<String> {

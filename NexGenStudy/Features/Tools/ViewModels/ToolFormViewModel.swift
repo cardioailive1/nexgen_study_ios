@@ -7,6 +7,7 @@ final class ToolFormViewModel: ObservableObject {
     @Published private(set) var isGenerating = false
     @Published private(set) var errorMessage: String?
     @Published var result: GenerationResult?
+    @Published var showUpgradeWall = false
 
     private let service: AIServicing
 
@@ -47,6 +48,13 @@ final class ToolFormViewModel: ObservableObject {
                 tool: tool, subTool: subTool.id,
                 prompt: builtPrompt(), system: subTool.system
             )
+        } catch let net as NetworkError {
+            switch net {
+            case .upgradeRequired, .rateLimited:
+                showUpgradeWall = true
+            default:
+                errorMessage = net.errorDescription ?? "Generation failed. Please try again."
+            }
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription
                 ?? "Generation failed. Please try again."

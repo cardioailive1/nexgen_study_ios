@@ -10,6 +10,7 @@ struct NexGenStudyApp: App {
             ContentView()
                 .environmentObject(appState)
                 .environmentObject(appState.authManager)
+                .environmentObject(DIContainer.shared.subscriptions)
                 .preferredColorScheme(.dark)
                 .tint(AppColor.accent)
         }
