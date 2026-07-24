@@ -7,8 +7,10 @@ final class DIContainer {
     static let shared = DIContainer()
 
     let authManager: AuthenticationManager
+    let catalog: ToolCatalogStore
 
     private init() {
         authManager = AuthenticationManager()
+        catalog = ToolCatalogStore()
     }
 }
