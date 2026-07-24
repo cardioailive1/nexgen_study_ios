@@ -16,7 +16,7 @@ struct ContentView: View {
             } else {
                 switch authManager.state {
                 case .authenticated:
-                    ToolGridPlaceholderView()
+                    ToolGridView()
                         .transition(.opacity)
                 case .mfaChallenge:
                     MFAView()
