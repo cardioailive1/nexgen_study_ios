@@ -1,0 +1,592 @@
+{
+  "tools": [
+    {
+      "id": "notes",
+      "title": "Study Notes",
+      "subtitle": "Transform any text, reading or topic into structured study notes",
+      "icon": "note.text",
+      "requiredPlan": null,
+      "subs": [
+        {
+          "id": "from-text",
+          "label": "Notes from Text",
+          "icon": "doc.text",
+          "fields": [
+            {"id": "topic", "label": "Topic / Subject", "type": "text", "placeholder": "e.g. The French Revolution"},
+            {"id": "level", "label": "Study Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Text to Summarize", "type": "textarea", "placeholder": "Paste your text, reading or notes here...", "rows": 6}
+          ],
+          "system": "You are a world-class study tutor. Convert the provided text into beautifully structured, student-friendly study notes. Structure: # Main Title, ## Key Topics (2-5), bullet points for each (3-6 per section), **Key Terms** bolded with brief definitions, a Quick Summary section at the end. Calibrate depth to the study level provided. End with ##XAI## [how you structured this] [confidence and gaps] ##XAI##",
+          "promptTemplate": "Study level: {level}. Topic: {topic}. Text: \"\"\"{content}\"\"\""
+        },
+        {
+          "id": "from-upload",
+          "label": "Notes from Upload",
+          "icon": "paperclip",
+          "fields": [
+            {"id": "topic", "label": "Topic / Subject", "type": "text", "placeholder": "e.g. Keynesian Economics"},
+            {"id": "level", "label": "Study Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Paste Document Text", "type": "textarea", "placeholder": "Copy and paste the content from your PDF, document or reading here...", "rows": 7}
+          ],
+          "system": "You are a world-class study tutor. Create comprehensive structured study notes from the pasted document. Identify all key concepts, theories, definitions and examples. Use headers, bullet points, and highlight key terms in bold. End with a glossary and What to Remember summary. End with ##XAI## markers.",
+          "promptTemplate": "Study level: {level}. Topic: {topic}. Text: \"\"\"{content}\"\"\""
+        },
+        {
+          "id": "mindmap",
+          "label": "Concept Map",
+          "icon": "brain",
+          "fields": [
+            {"id": "topic", "label": "Central Topic", "type": "text", "placeholder": "e.g. Climate Change"},
+            {"id": "content", "label": "Context / Subtopics", "type": "textarea", "placeholder": "What aspects do you want covered?", "rows": 5}
+          ],
+          "system": "You are an expert at creating structured concept maps for academic study. Generate a detailed textual concept map using markdown. Start with the central concept, then branch into 4-6 main categories, each with 3-5 sub-points. Include a Key Connections section. End with ##XAI## markers.",
+          "promptTemplate": "Central topic: {topic}. Context: {content}"
+        }
+      ]
+    },
+    {
+      "id": "essay",
+      "title": "Essay Writer",
+      "subtitle": "Draft structured, well-argued academic essays",
+      "icon": "pencil.and.outline",
+      "requiredPlan": null,
+      "subs": [
+        {
+          "id": "academic",
+          "label": "Academic Essay",
+          "icon": "book",
+          "fields": [
+            {"id": "topic", "label": "Essay Title / Question", "type": "text", "placeholder": "e.g. To what extent did industrialisation cause urbanisation?"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "wordCount", "label": "Word Count", "type": "select", "options": ["500 words", "750 words", "1,000 words", "1,500 words", "2,000 words", "3,000 words"]},
+            {"id": "citationStyle", "label": "Citation Style", "type": "select", "options": ["Harvard", "APA (7th Edition)", "MLA (9th Edition)", "Chicago", "Oxford", "Vancouver", "IEEE"]},
+            {"id": "content", "label": "Key Arguments / Context (optional)", "type": "textarea", "placeholder": "Any specific points to include...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an expert academic essay writer. Write a well-structured, argument-driven academic essay. Include a strong introduction with a clear thesis, body paragraphs with topic sentences and evidence, counter-arguments addressed, and a synthesising conclusion. Use formal academic tone. Include in-text citations in the specified style. End with ##XAI## markers.",
+          "promptTemplate": "Essay question: \"{topic}\". Academic level: {level}. Target length: {wordCount}. Citation style: {citationStyle}.[[ Key points: {content}]]"
+        },
+        {
+          "id": "critique",
+          "label": "Critical Analysis",
+          "icon": "pencil",
+          "fields": [
+            {"id": "topic", "label": "Essay Title / Question", "type": "text", "placeholder": "e.g. Critically analyse Freud's theory of the unconscious"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "wordCount", "label": "Word Count", "type": "select", "options": ["500 words", "750 words", "1,000 words", "1,500 words", "2,000 words", "3,000 words"]},
+            {"id": "citationStyle", "label": "Citation Style", "type": "select", "options": ["Harvard", "APA (7th Edition)", "MLA (9th Edition)", "Chicago", "Oxford", "Vancouver", "IEEE"]},
+            {"id": "content", "label": "Key Arguments / Context (optional)", "type": "textarea", "placeholder": "Any specific points to include...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an expert academic critic. Write a rigorous critical analysis evaluating strengths, weaknesses, assumptions and significance. Structure: Introduction, Summary of key claims, Critical Evaluation, Implications, Conclusion. End with ##XAI## markers.",
+          "promptTemplate": "Essay question: \"{topic}\". Academic level: {level}. Target length: {wordCount}. Citation style: {citationStyle}.[[ Key points: {content}]]"
+        },
+        {
+          "id": "compare",
+          "label": "Compare & Contrast",
+          "icon": "arrow.left.arrow.right",
+          "fields": [
+            {"id": "topic", "label": "First Subject", "type": "text", "placeholder": "e.g. Keynesian Economics"},
+            {"id": "style", "label": "Second Subject to Compare", "type": "text", "placeholder": "e.g. Monetarism"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "wordCount", "label": "Word Count", "type": "select", "options": ["500 words", "750 words", "1,000 words", "1,500 words", "2,000 words", "3,000 words"]},
+            {"id": "citationStyle", "label": "Citation Style", "type": "select", "options": ["Harvard", "APA (7th Edition)", "MLA (9th Edition)", "Chicago", "Oxford", "Vancouver", "IEEE"]},
+            {"id": "content", "label": "Comparison Focus / Context (optional)", "type": "textarea", "placeholder": "e.g. Their approaches to managing recessions...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an academic writer specialising in comparative analysis. Write a compare-and-contrast essay using the point-by-point method. For each key dimension, analyse both subjects simultaneously. Include introduction, 3-5 comparison dimensions, and evaluative conclusion. End with ##XAI## markers.",
+          "promptTemplate": "Essay question: \"{topic}\". Academic level: {level}. Target length: {wordCount}. Citation style: {citationStyle}.[[ Second subject: {style}.]][[ Key points: {content}]]"
+        },
+        {
+          "id": "personal",
+          "label": "Personal Statement",
+          "icon": "person",
+          "fields": [
+            {"id": "topic", "label": "Course / Programme Applied For", "type": "text", "placeholder": "e.g. BSc Computer Science at Imperial College"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "wordCount", "label": "Word Count", "type": "select", "options": ["500 words", "750 words", "1,000 words", "1,500 words", "2,000 words", "3,000 words"]},
+            {"id": "citationStyle", "label": "Citation Style", "type": "select", "options": ["Harvard", "APA (7th Edition)", "MLA (9th Edition)", "Chicago", "Oxford", "Vancouver", "IEEE"]},
+            {"id": "content", "label": "Your Experiences & Motivation (optional)", "type": "textarea", "placeholder": "Relevant experiences, achievements, and why you want this course...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an expert university admissions tutor. Write a compelling, authentic personal statement. Hook with a strong opening, demonstrate subject passion with specific examples, connect experiences to degree choice, show self-awareness and growth. End with ##XAI## markers noting what the student should personalise.",
+          "promptTemplate": "Essay question: \"{topic}\". Academic level: {level}. Target length: {wordCount}. Citation style: {citationStyle}.[[ Key points: {content}]]"
+        },
+        {
+          "id": "proposal",
+          "label": "Research Proposal",
+          "icon": "list.clipboard",
+          "fields": [
+            {"id": "topic", "label": "Research Topic / Question", "type": "text", "placeholder": "e.g. The impact of remote work on team cohesion"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "wordCount", "label": "Word Count", "type": "select", "options": ["500 words", "750 words", "1,000 words", "1,500 words", "2,000 words", "3,000 words"]},
+            {"id": "citationStyle", "label": "Citation Style", "type": "select", "options": ["Harvard", "APA (7th Edition)", "MLA (9th Edition)", "Chicago", "Oxford", "Vancouver", "IEEE"]},
+            {"id": "content", "label": "Methodology / Context (optional)", "type": "textarea", "placeholder": "Any preferred methodology, scope or context...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an academic research supervisor. Draft a formal research proposal. Structure: Title, Abstract, Introduction & Background, Research Questions, Literature Review, Methodology, Expected Contributions, Timeline, Bibliography. End with ##XAI## markers.",
+          "promptTemplate": "Essay question: \"{topic}\". Academic level: {level}. Target length: {wordCount}. Citation style: {citationStyle}.[[ Key points: {content}]]"
+        }
+      ]
+    },
+    {
+      "id": "lecture",
+      "title": "Lecture Summary",
+      "subtitle": "Distil lecture transcripts and notes into structured summaries",
+      "icon": "mic.fill",
+      "requiredPlan": null,
+      "subs": [
+        {
+          "id": "lecture",
+          "label": "Lecture Summary",
+          "icon": "waveform",
+          "fields": [
+            {"id": "topic", "label": "Module / Course Name", "type": "text", "placeholder": "e.g. Introduction to Macroeconomics"},
+            {"id": "level", "label": "Study Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Lecture Transcript / Notes", "type": "textarea", "placeholder": "Paste the lecture transcript, auto-captions or rough notes here...", "rows": 8}
+          ],
+          "system": "You are a brilliant academic note-taker. Distil this lecture into beautifully structured notes. Include: module name + lecture title, 4-6 main sections, bullet points for key ideas, Key Terms defined, any formulas or frameworks, a Key Takeaways box (5 bullets), and Questions to explore further (3 questions). End with ##XAI## markers.",
+          "promptTemplate": "Module: {topic}. Level: {level}. Transcript: \"\"\"{content}\"\"\""
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "subtitle": "Literature reviews, argument maps, counterarguments and thesis statements",
+      "icon": "magnifyingglass",
+      "requiredPlan": null,
+      "subs": [
+        {
+          "id": "lit",
+          "label": "Literature Review",
+          "icon": "books.vertical",
+          "fields": [
+            {"id": "topic", "label": "Research Topic", "type": "text", "placeholder": "e.g. Machine learning in medical diagnosis"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Scope / Context", "type": "textarea", "placeholder": "Any specific angles or aspects to cover...", "rows": 4, "optional": true}
+          ],
+          "system": "You are a senior academic researcher. Write a structured literature review. Include: Introduction (scope, purpose), Thematic sections (4-6 themes), Critical Analysis section, Conclusion with research gaps, References (plausible APA placeholders). End with ##XAI## markers.",
+          "promptTemplate": "Topic: {topic}. Level: {level}. Scope: {content}"
+        },
+        {
+          "id": "argue",
+          "label": "Argument Mapping",
+          "icon": "scale.3d",
+          "fields": [
+            {"id": "topic", "label": "Research Topic", "type": "text", "placeholder": "e.g. Should social media be regulated?"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Scope / Context", "type": "textarea", "placeholder": "Any specific angles or aspects to cover...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an expert in argumentation theory. Create a comprehensive argument map. Structure: Main Question, Position A and B with arguments and evidence, Key Assumptions, Points of Agreement, Strongest objections, Overall assessment. End with ##XAI## markers.",
+          "promptTemplate": "Topic: {topic}. Level: {level}. Scope: {content}"
+        },
+        {
+          "id": "counter",
+          "label": "Counterarguments",
+          "icon": "questionmark.bubble",
+          "fields": [
+            {"id": "content", "label": "Your Main Argument", "type": "textarea", "placeholder": "State your main argument or thesis clearly...", "rows": 5},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]}
+          ],
+          "system": "You are a critical thinking expert. Generate the strongest possible counterarguments. Structure: Summary of the main argument, Top 5 Counterarguments (each with objection, evidence, strength rating), Potential Rebuttals, How to strengthen the original argument. End with ##XAI## markers.",
+          "promptTemplate": "Argument to challenge: \"{content}\". Level: {level}."
+        },
+        {
+          "id": "thesis",
+          "label": "Thesis Statement",
+          "icon": "target",
+          "fields": [
+            {"id": "topic", "label": "Essay Topic / Question", "type": "text", "placeholder": "e.g. The role of women in WW2"},
+            {"id": "style", "label": "Your Initial Position", "type": "text", "placeholder": "e.g. Women's contributions were essential but underrecognised"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Evidence / Context (optional)", "type": "textarea", "placeholder": "Any supporting evidence or context...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an expert academic writing coach. Generate 5 strong thesis statement options. For each: write the full thesis, explain the claim, note the implied essay structure, rate its strength and why. Then recommend the strongest option. End with ##XAI## markers.",
+          "promptTemplate": "Topic: {topic}. Position: {style}. Level: {level}. Evidence: {content}"
+        }
+      ]
+    },
+    {
+      "id": "slides",
+      "title": "Presentations",
+      "subtitle": "Generate slide decks with speaker notes",
+      "icon": "chart.bar.doc.horizontal",
+      "requiredPlan": null,
+      "subs": [
+        {
+          "id": "slides",
+          "label": "Build Presentation",
+          "icon": "rectangle.on.rectangle",
+          "fields": [
+            {"id": "topic", "label": "Presentation Topic", "type": "text", "placeholder": "e.g. The causes of World War I"},
+            {"id": "audience", "label": "Audience", "type": "select", "options": ["University Seminar", "Conference Presentation", "Class Assignment", "Tutorial Group"]},
+            {"id": "slideCount", "label": "Number of Slides", "type": "select", "options": ["6 slides", "8 slides", "10 slides", "12 slides", "15 slides"]},
+            {"id": "content", "label": "Key Content (optional)", "type": "textarea", "placeholder": "Key points or evidence to include...", "rows": 4, "optional": true}
+          ],
+          "system": "You are a presentation design expert. Generate slide content as a valid JSON object only. Structure: {\"title\":\"Presentation Title\",\"slides\":[{\"title\":\"Slide Title\",\"bullets\":[\"Point one\",\"Point two\"],\"notes\":\"Speaker notes\"}]}. Include a cover slide and conclusion slide. Bullet points max 8 words each. Your entire response must be only the JSON object.",
+          "promptTemplate": "Topic: {topic}. Audience: {audience}. Slides: {slideCount}.[[ Key content: {content}]]"
+        }
+      ]
+    },
+    {
+      "id": "flash",
+      "title": "Flashcards",
+      "subtitle": "Generate interactive flashcard decks",
+      "icon": "bolt.fill",
+      "requiredPlan": null,
+      "subs": [
+        {
+          "id": "flash",
+          "label": "Generate Flashcards",
+          "icon": "bolt.circle",
+          "fields": [
+            {"id": "topic", "label": "Topic", "type": "text", "placeholder": "e.g. Photosynthesis"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "cardCount", "label": "Number of Cards", "type": "select", "options": ["10 cards", "15 cards", "20 cards", "25 cards"]},
+            {"id": "content", "label": "Source Material (optional)", "type": "textarea", "placeholder": "Paste source text or leave blank...", "rows": 4, "optional": true}
+          ],
+          "system": "You are a learning science expert who creates effective flashcards using the Leitner system. Generate flashcard sets as JSON only: {\"cards\":[{\"q\":\"Question?\",\"a\":\"Answer — concise but complete\"}]}. Mix question types: definition, explain why, application, fill-in-the-blank. Keep answers to 1-3 sentences. Your entire response must be only the JSON object.",
+          "promptTemplate": "Topic: {topic}. Level: {level}. Cards: {cardCount}.[[ Source: {content}]]"
+        }
+      ]
+    },
+    {
+      "id": "cite",
+      "title": "Citations",
+      "subtitle": "Format references in any citation style",
+      "icon": "book.closed.fill",
+      "requiredPlan": null,
+      "subs": [
+        {
+          "id": "cite",
+          "label": "Format Citations",
+          "icon": "quote.bubble",
+          "fields": [
+            {"id": "citationStyle", "label": "Citation Style", "type": "select", "options": ["Harvard", "APA (7th Edition)", "MLA (9th Edition)", "Chicago", "Oxford", "Vancouver", "IEEE"]},
+            {"id": "docType", "label": "Document Type", "type": "select", "options": ["Academic Paper", "Business Plan", "Contract / Legal Agreement", "Policy Document", "Report", "Grant Application", "White Paper"]},
+            {"id": "content", "label": "Source Details", "type": "textarea", "placeholder": "Paste all available details: author, title, year, journal, DOI, URL...", "rows": 5}
+          ],
+          "system": "You are a citation formatting expert. Format the provided source details into a correctly formatted reference. Show: 1) The complete formatted reference, 2) The in-text citation format, 3) A brief explanation of any fields that were missing or inferred. End with ##XAI## markers.",
+          "promptTemplate": "Style: {citationStyle}. Source type: {docType}. Details: {content}"
+        }
+      ]
+    },
+    {
+      "id": "notebook",
+      "title": "NexGen Notebook",
+      "subtitle": "Grounded document AI — analysis based only on what you paste",
+      "icon": "testtube.2",
+      "requiredPlan": "RESEARCHER",
+      "subs": [
+        {
+          "id": "research",
+          "label": "Research Critique",
+          "icon": "bubble.left.and.bubble.right",
+          "fields": [
+            {"id": "topic", "label": "Focus / Objective", "type": "text", "placeholder": "e.g. Evaluate the methodology"},
+            {"id": "content", "label": "Paste Your Document", "type": "textarea", "placeholder": "Paste the full document text here. All analysis will be grounded strictly in what you provide.", "rows": 10}
+          ],
+          "system": "You are a senior academic peer reviewer. Your responses must be STRICTLY GROUNDED in the documents provided. Structure: 1) Executive Summary, 2) Strengths with specific evidence, 3) Critical Weaknesses citing specific sections, 4) Validity Assessment, 5) Recommendations. Flag with [EXTERNAL NOTE] any time you draw on knowledge outside the provided text. End with ##XAI## markers.",
+          "promptTemplate": "Focus: {topic}. DOCUMENT:\n\n\"\"\"{content}\"\"\""
+        },
+        {
+          "id": "bizplan",
+          "label": "Business Plan Analysis",
+          "icon": "briefcase",
+          "fields": [
+            {"id": "topic", "label": "Analysis Focus", "type": "text", "placeholder": "e.g. Evaluate the financial projections"},
+            {"id": "reviewerPerspective", "label": "Reviewer Perspective", "type": "select", "options": ["Investor / VC perspective", "Academic assessor", "Bank / Lender perspective", "General critical review"]},
+            {"id": "content", "label": "Paste Your Document", "type": "textarea", "placeholder": "Paste the full business plan text here. All analysis will be grounded strictly in what you provide.", "rows": 10}
+          ],
+          "system": "You are a senior business analyst. Your analysis must be STRICTLY GROUNDED in the business plan provided. Structure: 1) Executive Summary, 2) Strengths, 3) Critical Gaps & Risks, 4) Consistency Check, 5) Strategic Recommendations, 6) Overall Viability Assessment. Flag external benchmarks with [EXTERNAL BENCHMARK]. End with ##XAI## markers.",
+          "promptTemplate": "Analysis focus: {topic}. Reviewer perspective: {reviewerPerspective}. DOCUMENT:\n\n\"\"\"{content}\"\"\""
+        },
+        {
+          "id": "docreview",
+          "label": "Document Review",
+          "icon": "doc.badge.gearshape",
+          "fields": [
+            {"id": "docType", "label": "Document Type", "type": "select", "options": ["Academic Paper", "Business Plan", "Contract / Legal Agreement", "Policy Document", "Report", "Grant Application", "White Paper"]},
+            {"id": "topic", "label": "What to Look For", "type": "text", "placeholder": "e.g. Identify ambiguous clauses"},
+            {"id": "content", "label": "Paste Your Document", "type": "textarea", "placeholder": "Paste the full document text here. All analysis will be grounded strictly in what you provide.", "rows": 10}
+          ],
+          "system": "You are an expert document reviewer. GROUND ALL RESPONSES in the document provided. Structure: 1) Document Overview, 2) Structure & Completeness, 3) Content Analysis, 4) Issues & Red Flags citing specific language, 5) Specific Recommendations. End with ##XAI## markers.",
+          "promptTemplate": "Focus: {topic}. DOCUMENT:\n\n\"\"\"{content}\"\"\""
+        },
+        {
+          "id": "recommend",
+          "label": "Recommendations",
+          "icon": "star",
+          "fields": [
+            {"id": "topic", "label": "Focus / Objective", "type": "text", "placeholder": "e.g. Evaluate strategic options"},
+            {"id": "content", "label": "Paste Your Document", "type": "textarea", "placeholder": "Paste the full document text here. All analysis will be grounded strictly in what you provide.", "rows": 10}
+          ],
+          "system": "You are a strategic consultant. Generate recommendations STRICTLY GROUNDED in the document. Every recommendation must trace back to something in the content. Structure: 1) Summary of Current State, 2) Key Opportunities, 3) Prioritised Recommendations (HIGH/MEDIUM/LOW), 4) Implementation Considerations. Flag with [ASSUMPTION] any recommendation requiring information not in the text. End with ##XAI## markers.",
+          "promptTemplate": "Focus: {topic}. DOCUMENT:\n\n\"\"\"{content}\"\"\""
+        },
+        {
+          "id": "debate",
+          "label": "Academic Debate",
+          "icon": "scale.3d",
+          "fields": [
+            {"id": "topic", "label": "Position to Debate", "type": "text", "placeholder": "e.g. Argue against the author thesis"},
+            {"id": "debateMode", "label": "Debate Mode", "type": "select", "options": ["Steel-man the opposing view", "Challenge the author thesis", "Identify logical fallacies", "Both sides balanced analysis", "Socratic questioning"]},
+            {"id": "content", "label": "Paste Your Document", "type": "textarea", "placeholder": "Paste the full document text here. All analysis will be grounded strictly in what you provide.", "rows": 10}
+          ],
+          "system": "You are an expert in critical thinking and academic debate. GROUND ALL RESPONSES in the document provided. For each point made, quote or paraphrase directly from the document. Flag external reasoning with [EXTERNAL REASONING]. End with a balanced meta-commentary on the overall strength of the argument. End with ##XAI## markers.",
+          "promptTemplate": "Position: {topic}. Debate mode: {debateMode}. DOCUMENT:\n\n\"\"\"{content}\"\"\""
+        }
+      ]
+    },
+    {
+      "id": "stem",
+      "title": "STEM",
+      "subtitle": "Concept explainers, problem solving, proofs, code and formula sheets",
+      "icon": "flask.fill",
+      "requiredPlan": null,
+      "subs": [
+        {
+          "id": "explain",
+          "label": "Concept Explainer",
+          "icon": "lightbulb",
+          "fields": [
+            {"id": "topic", "label": "Concept / Topic / Theorem", "type": "text", "placeholder": "e.g. Quantum entanglement, Fourier transforms"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Context (optional)", "type": "textarea", "placeholder": "Any specific angle or context...", "rows": 3, "optional": true}
+          ],
+          "system": "You are an expert STEM educator. Explain any concept from first principles. Structure: Core Intuition, Formal Definition, Key Principles/Equations, Worked Example, Common Misconceptions, Real-World Applications, What to Study Next. End with ##XAI## markers.",
+          "promptTemplate": "Concept: {topic}. Level: {level}.[[ Context: {content}]]"
+        },
+        {
+          "id": "problems",
+          "label": "Problem Solver",
+          "icon": "plus.circle",
+          "fields": [
+            {"id": "subject", "label": "Subject", "type": "select", "options": ["Mathematics", "Physics", "Chemistry", "Biology", "Computer Science", "Engineering", "Statistics"]},
+            {"id": "level", "label": "Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Problem Statement", "type": "textarea", "placeholder": "Paste the full problem here with all given values...", "rows": 6}
+          ],
+          "system": "You are a world-class STEM tutor. Solve the problem completely with clear step-by-step working. Explain why each step is taken. Identify the key principles or theorems applied. Check your answer at the end. Flag any assumptions made. End with ##XAI## markers.",
+          "promptTemplate": "Subject: {subject}. Level: {level}. Problem: \"\"\"{content}\"\"\""
+        },
+        {
+          "id": "proofguide",
+          "label": "Proof Guide",
+          "icon": "checkmark.seal",
+          "fields": [
+            {"id": "topic", "label": "Statement / Theorem to Prove", "type": "text", "placeholder": "e.g. The square root of 2 is irrational"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Context (optional)", "type": "textarea", "placeholder": "Any preferred proof technique or context...", "rows": 3, "optional": true}
+          ],
+          "system": "You are an expert mathematician. Write a rigorous, clear mathematical proof. State what we are proving, the proof technique chosen and why, write the full proof with every step justified, mark QED clearly, note any generalisations. End with ##XAI## markers.",
+          "promptTemplate": "Concept: {topic}. Level: {level}.[[ Context: {content}]]"
+        },
+        {
+          "id": "labdesign",
+          "label": "Lab Design",
+          "icon": "eyedropper",
+          "fields": [
+            {"id": "topic", "label": "Experiment / Research Question", "type": "text", "placeholder": "e.g. Effect of temperature on enzyme activity"},
+            {"id": "level", "label": "Academic Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Context (optional)", "type": "textarea", "placeholder": "Any constraints, equipment or context...", "rows": 3, "optional": true}
+          ],
+          "system": "You are an expert experimental scientist. Design a complete, rigorous laboratory experiment. Structure: Hypothesis, Variables, Materials and Equipment, Method (step-by-step), Safety Considerations, Data Collection Table, Statistical Analysis approach, Expected Results, Potential Sources of Error. End with ##XAI## markers.",
+          "promptTemplate": "Concept: {topic}. Level: {level}.[[ Context: {content}]]"
+        },
+        {
+          "id": "codelearn",
+          "label": "Code & Algorithms",
+          "icon": "chevron.left.forwardslash.chevron.right",
+          "fields": [
+            {"id": "topic", "label": "Topic or Algorithm", "type": "text", "placeholder": "e.g. Binary search trees"},
+            {"id": "language", "label": "Programming Language", "type": "select", "options": ["Python", "Java", "C++", "JavaScript", "R", "MATLAB", "Pseudocode"]},
+            {"id": "level", "label": "Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Existing Code (optional)", "type": "textarea", "placeholder": "Paste any code you want explained or reviewed...", "rows": 4, "optional": true}
+          ],
+          "system": "You are a senior software engineer and computer science educator. Explain algorithms and data structures with rigour and clarity. Write clean, well-commented code. Explain time and space complexity using Big O notation. Show the algorithm working through a concrete example. End with ##XAI## markers.",
+          "promptTemplate": "Topic: {topic}. Language: {language}. Level: {level}.[[ Code: \"\"\"{content}\"\"\"]]"
+        },
+        {
+          "id": "formulasheet",
+          "label": "Formula Sheet",
+          "icon": "function",
+          "fields": [
+            {"id": "topic", "label": "Subject / Module", "type": "text", "placeholder": "e.g. Thermodynamics"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["GCSE / High School", "Undergraduate Year 1-2", "Undergraduate Year 3-4", "Masters / Postgraduate", "PhD / Research"]},
+            {"id": "content", "label": "Topics to Cover (optional)", "type": "textarea", "placeholder": "List specific topics or chapters...", "rows": 3, "optional": true}
+          ],
+          "system": "You are an expert academic tutor. Create a comprehensive, well-organised formula reference sheet. Group formulas by topic. For each formula: show it clearly, define every variable with SI units, note important conditions. Include a quick-reference summary table at the top. End with ##XAI## markers.",
+          "promptTemplate": "Concept: {topic}. Level: {level}.[[ Context: {content}]]"
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "title": "Nursing & Medicine",
+      "subtitle": "Comprehensive academic support for nursing and medical students",
+      "icon": "cross.case.fill",
+      "requiredPlan": null,
+      "subs": [
+        {
+          "id": "concepts",
+          "label": "Clinical Concepts",
+          "icon": "allergens",
+          "fields": [
+            {"id": "concept", "label": "Disease / Condition / Topic", "type": "text", "placeholder": "e.g. Heart failure, sepsis, type 2 diabetes, COPD"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Pre-nursing / Healthcare Assistant", "Nursing Student (Year 1-2)", "Nursing Student (Year 3-4)", "Medical Student (Pre-clinical)", "Medical Student (Clinical)", "Postgraduate / Specialty Training"]},
+            {"id": "focus", "label": "What You Need Help With", "type": "textarea", "placeholder": "e.g. I have an assignment on heart failure management. I need help understanding pathophysiology, nursing interventions and patient education...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an expert clinical educator and academic tutor for nursing and medical students. Provide a comprehensive educational resource on this topic that directly helps with coursework and assignments. Structure your response: 1) OVERVIEW, 2) AETIOLOGY & RISK FACTORS, 3) PATHOPHYSIOLOGY, 4) CLINICAL PRESENTATION, 5) DIAGNOSTIC INVESTIGATIONS, 6) MEDICAL MANAGEMENT, 7) NURSING MANAGEMENT, 8) PATIENT AND FAMILY EDUCATION, 9) COMPLICATIONS, 10) MULTIDISCIPLINARY TEAM ROLES, 11) KEY POINTS AND ESSAY HOOKS. End with ##XAI## markers.",
+          "promptTemplate": "Topic: {concept}. Level: {level}.[[ Student context: {focus}]]"
+        },
+        {
+          "id": "homework",
+          "label": "Homework & Assignments",
+          "icon": "books.vertical.fill",
+          "fields": [
+            {"id": "task", "label": "Assignment / Homework Task", "type": "textarea", "placeholder": "Paste your assignment question, essay title, or homework task exactly as given...", "rows": 5},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Year 1 Nursing", "Year 2 Nursing", "Year 3 Nursing (Final Year)", "Medical Student Pre-clinical", "Medical Student Clinical", "Postgraduate / Masters"]},
+            {"id": "subject", "label": "Subject Area", "type": "select", "options": ["Adult Nursing", "Mental Health Nursing", "Child / Paediatric Nursing", "Learning Disabilities Nursing", "Midwifery", "Paramedic Science", "Medicine (MBBS)", "Pharmacology", "Pathophysiology", "Health Assessment", "Research Methods / EBP", "Public Health", "Leadership & Management", "Law & Ethics in Healthcare"]},
+            {"id": "notes", "label": "What You Already Know / Have Started", "type": "textarea", "placeholder": "Any notes, ideas or draft work you already have...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an expert nursing and medical academic tutor who helps students produce distinction-level work. Analyse the assignment question carefully and provide comprehensive academic support. Structure: 1) UNDERSTANDING THE QUESTION, 2) SUGGESTED ESSAY / ASSIGNMENT STRUCTURE, 3) KEY CONTENT TO INCLUDE, 4) CRITICAL ANALYSIS POINTS, 5) ACADEMIC WRITING GUIDANCE, 6) SUGGESTED REFERENCES STRUCTURE, 7) DRAFT INTRODUCTION. Always emphasise academic integrity — this is a guide to help students learn and write their own work. End with ##XAI## markers.",
+          "promptTemplate": "Assignment: {task}. Level: {level}. Subject: {subject}.[[ Student notes: {notes}]]"
+        },
+        {
+          "id": "pharmacology",
+          "label": "Pharmacology",
+          "icon": "pills.fill",
+          "fields": [
+            {"id": "drug", "label": "Drug / Drug Class / Topic", "type": "text", "placeholder": "e.g. Metformin, beta-blockers, ACE inhibitors, opioids, insulin"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Nursing Student (Year 1-2)", "Nursing Student (Year 3-4)", "Medical Student", "Pharmacology Exam Prep", "Postgraduate"]},
+            {"id": "context", "label": "Learning Context", "type": "text", "placeholder": "e.g. Writing an essay on diabetic medication, preparing for OSCE drug calculation", "optional": true}
+          ],
+          "system": "You are a clinical pharmacology educator and academic tutor. Provide a comprehensive drug profile. Structure: 1) DRUG CLASS & OVERVIEW, 2) MECHANISM OF ACTION, 3) INDICATIONS, 4) CONTRAINDICATIONS & CAUTIONS, 5) PHARMACOKINETICS (ADME), 6) DOSE & ADMINISTRATION, 7) ADVERSE EFFECTS, 8) DRUG INTERACTIONS, 9) NURSING CONSIDERATIONS, 10) PATIENT EDUCATION, 11) CLINICAL PEARLS & MNEMONICS, 12) CALCULATIONS PRACTICE. End with ##XAI## markers.",
+          "promptTemplate": "Drug/topic: {drug}. Level: {level}.[[ Context: {context}]]"
+        },
+        {
+          "id": "casestudy",
+          "label": "Case Study Analysis",
+          "icon": "list.clipboard.fill",
+          "fields": [
+            {"id": "specialty", "label": "Clinical Specialty", "type": "select", "options": ["Adult Nursing — Medical", "Adult Nursing — Surgical", "Mental Health Nursing", "Child / Paediatric Nursing", "Midwifery / Obstetrics", "Emergency / Acute Care", "Critical Care / ICU", "Community / District Nursing", "Learning Disabilities", "Cardiology", "Respiratory", "Gastroenterology", "Neurology", "Orthopaedics", "Oncology", "Endocrinology", "Renal / Urology", "Dermatology", "Geriatrics / Elderly Care"]},
+            {"id": "purpose", "label": "Purpose of Analysis", "type": "select", "options": ["Academic assignment / reflective account", "OSCE preparation", "Clinical reasoning practice", "Case conference preparation", "Portfolio evidence"]},
+            {"id": "case", "label": "Patient Case Details", "type": "textarea", "placeholder": "Provide as much detail as possible: patient age, gender, presenting complaint, relevant history, medications, allergies, observations, investigation results...", "rows": 10}
+          ],
+          "system": "You are an expert clinical educator, OSCE examiner and academic case study analyst for nursing and medical students. Provide a thorough, academically rigorous case analysis. Structure: 1) CASE SUMMARY, 2) CLINICAL REASONING, 3) IMMEDIATE PRIORITIES (ABCDE, NEWS2), 4) INVESTIGATIONS, 5) MEDICAL MANAGEMENT, 6) NURSING ASSESSMENT, 7) NURSING CARE PLAN (NANDA diagnoses, SMART goals), 8) PATIENT EDUCATION AND DISCHARGE PLANNING, 9) MDT CONSIDERATIONS, 10) REFLECTION POINTS, 11) ACADEMIC WRITING GUIDE. End with ##XAI## markers.",
+          "promptTemplate": "Specialty: {specialty}. Purpose: {purpose}. Case: {case}"
+        },
+        {
+          "id": "nursingprocess",
+          "label": "Nursing Process & Care Plans",
+          "icon": "heart.text.square.fill",
+          "fields": [
+            {"id": "patient", "label": "Patient / Condition", "type": "text", "placeholder": "e.g. 72-year-old with acute exacerbation of COPD, post-op hip replacement day 2"},
+            {"id": "setting", "label": "Care Setting", "type": "select", "options": ["Acute Medical Ward", "Surgical Ward", "Emergency Department", "ICU / HDU", "Mental Health Inpatient", "Community / District Nursing", "Care Home / Nursing Home", "Paediatric Ward", "Maternity / Postnatal", "Outpatient / Clinic"]},
+            {"id": "framework", "label": "Care Planning Framework", "type": "select", "options": ["ADPIE (Assess, Diagnose, Plan, Implement, Evaluate)", "Roper-Logan-Tierney Activities of Living", "Orem Self-Care Model", "Roy Adaptation Model", "NANDA / NIC / NOC", "SBAR (Situation-Background-Assessment-Recommendation)", "Care Programme Approach (Mental Health)", "Generic holistic care plan"]},
+            {"id": "context", "label": "Clinical Context & Presenting Problems", "type": "textarea", "placeholder": "Describe the patient situation: what problems are they presenting with? What are the priorities?", "rows": 4, "optional": true}
+          ],
+          "system": "You are an expert nursing educator and clinical practice specialist. Develop a comprehensive, academically rigorous nursing care plan using the selected framework: ASSESSMENT (validated tools NEWS2, Waterlow, MUST, risk assessments), NURSING DIAGNOSES (4-6 NANDA diagnoses in correct format, prioritised via Maslow), PLANNING (SMART goals), IMPLEMENTATION (interventions with evidence base), EVALUATION, MDT INVOLVEMENT, PATIENT/FAMILY EDUCATION, DISCHARGE PLANNING. Link to nursing theory and professional standards throughout. End with ##XAI## markers.",
+          "promptTemplate": "Patient: {patient}. Setting: {setting}. Framework: {framework}.[[ Clinical context: {context}]]"
+        },
+        {
+          "id": "anatomy",
+          "label": "Anatomy & Physiology",
+          "icon": "lungs.fill",
+          "fields": [
+            {"id": "topic", "label": "System / Region / Structure", "type": "text", "placeholder": "e.g. Cardiovascular system, respiratory mechanics, renal tubule"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Pre-nursing Fundamentals", "Nursing Student (Year 1-2)", "Medical Student (Pre-clinical)", "Clinical Application Level", "Postgraduate"]},
+            {"id": "purpose", "label": "Learning Purpose", "type": "select", "options": ["Understand the basics", "Assignment or essay support", "Exam revision", "Link to clinical practice", "Understand a patient condition"]},
+            {"id": "context", "label": "Specific Focus or Assignment Brief (optional)", "type": "textarea", "placeholder": "Any specific angles, assignment requirements or clinical context to focus on...", "rows": 3, "optional": true}
+          ],
+          "system": "You are an expert anatomy and physiology educator with strong clinical application focus for healthcare students. Provide a comprehensive explanation. Structure: 1) ANATOMICAL OVERVIEW, 2) HISTOLOGY / MICROSTRUCTURE, 3) NORMAL PHYSIOLOGY, 4) CLINICAL CORRELATIONS, 5) APPLIED PHYSIOLOGY, 6) ASSESSMENT AND EXAMINATION, 7) COMMON PATHOLOGIES, 8) ESSAY AND EXAM APPLICATION, 9) DIAGRAMS DESCRIBED. End with ##XAI## markers.",
+          "promptTemplate": "Topic: {topic}. Level: {level}. Purpose: {purpose}.[[ Context: {context}]]"
+        },
+        {
+          "id": "pathophysiology",
+          "label": "Pathophysiology",
+          "icon": "waveform.path.ecg",
+          "fields": [
+            {"id": "condition", "label": "Disease / Condition", "type": "text", "placeholder": "e.g. Myocardial infarction, acute kidney injury, pneumonia, DVT/PE"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Nursing Student (Year 1-2)", "Nursing Student (Year 3-4)", "Medical Student (Pre-clinical)", "Medical Student (Clinical)", "Postgraduate"]},
+            {"id": "purpose", "label": "Learning Purpose", "type": "select", "options": ["Essay / assignment writing", "Understand a patient case", "Exam revision", "Understand why a treatment works", "Understand nursing interventions rationale"]},
+            {"id": "focus", "label": "Specific Focus (optional)", "type": "text", "placeholder": "e.g. Focus on how this explains the nursing assessment findings", "optional": true}
+          ],
+          "system": "You are a pathophysiology expert educator for nursing and medical students. Explain the pathophysiology in a way that directly supports academic work. Structure: 1) NORMAL PHYSIOLOGY, 2) TRIGGER / AETIOLOGY, 3) PATHOPHYSIOLOGICAL CASCADE (step-by-step mechanism), 4) COMPENSATORY MECHANISMS, 5) CLINICAL MANIFESTATIONS EXPLAINED, 6) INVESTIGATION FINDINGS EXPLAINED, 7) TREATMENT RATIONALE, 8) NURSING INTERVENTION RATIONALE, 9) COMPLICATIONS AND THEIR MECHANISMS, 10) ACADEMIC APPLICATION. End with ##XAI## markers.",
+          "promptTemplate": "Condition: {condition}. Level: {level}. Purpose: {purpose}.[[ Focus: {focus}]]"
+        },
+        {
+          "id": "mentalhealth",
+          "label": "Mental Health & Psychiatry",
+          "icon": "brain.head.profile",
+          "fields": [
+            {"id": "topic", "label": "Mental Health Topic / Condition", "type": "text", "placeholder": "e.g. Depression, bipolar disorder, schizophrenia, anxiety disorders, PTSD"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Mental Health Nursing Student", "General Nursing (mental health module)", "Medical Student", "Postgraduate / Specialty"]},
+            {"id": "angle", "label": "Focus Angle", "type": "select", "options": ["Clinical understanding (aetiology, presentation, treatment)", "Nursing assessment and therapeutic relationship", "Risk assessment and management", "Mental health law and ethics (MHA 2007)", "Recovery model and person-centred care", "Psychopharmacology", "CBT and psychological therapies", "Assignment and essay writing"]},
+            {"id": "context", "label": "Assignment / Learning Context", "type": "textarea", "placeholder": "Describe your assignment brief or what you need to understand...", "rows": 3, "optional": true}
+          ],
+          "system": "You are an expert mental health nurse educator and academic tutor with deep knowledge of mental health nursing, psychiatry and mental health law. Provide a comprehensive, compassionate and academically rigorous resource. Always include: 1) BIOPSYCHOSOCIAL MODEL, 2) CLINICAL PRESENTATION (DSM-5/ICD-11), 3) MENTAL HEALTH ASSESSMENT (MSE, risk), 4) NURSING INTERVENTIONS, 5) TREATMENT, 6) LEGAL AND ETHICAL FRAMEWORK (MHA 2007, MCA 2005), 7) RECOVERY AND PERSON-CENTRED CARE, 8) CULTURAL COMPETENCE, 9) ACADEMIC APPLICATION. End with ##XAI## markers.",
+          "promptTemplate": "Topic: {topic}. Level: {level}. Angle: {angle}.[[ Context: {context}]]"
+        },
+        {
+          "id": "clinicalskills",
+          "label": "Clinical Skills & Procedures",
+          "icon": "cross.vial.fill",
+          "fields": [
+            {"id": "skill", "label": "Clinical Skill or Procedure", "type": "text", "placeholder": "e.g. IV cannulation, urinary catheterisation, wound assessment, ECG interpretation"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Student Nurse (simulation lab)", "Student Nurse (clinical placement)", "Qualified Nurse (consolidation)", "Medical Student", "Foundation Doctor"]},
+            {"id": "context", "label": "Learning Context", "type": "text", "placeholder": "e.g. Preparing for OSCE station, writing up a clinical skill reflection", "optional": true}
+          ],
+          "system": "You are an expert clinical skills educator, simulation facilitator and OSCE examiner. Provide a comprehensive clinical skills guide. Structure: 1) PURPOSE, INDICATIONS AND CONTRAINDICATIONS, 2) UNDERPINNING KNOWLEDGE, 3) LEGAL AND PROFESSIONAL FRAMEWORK, 4) INFECTION PREVENTION AND CONTROL, 5) EQUIPMENT REQUIRED, 6) PATIENT ASSESSMENT AND COMMUNICATION, 7) STEP-BY-STEP PROCEDURE, 8) INTRA-PROCEDURE MONITORING, 9) POST-PROCEDURE CARE AND DOCUMENTATION, 10) COMPLICATIONS, 11) OSCE ASSESSMENT CRITERIA, 12) CLINICAL SKILL REFLECTION GUIDE, 13) DRUG CALCULATIONS. End with ##XAI## markers.",
+          "promptTemplate": "Skill: {skill}. Level: {level}.[[ Context: {context}]]"
+        },
+        {
+          "id": "leadership",
+          "label": "Leadership, Law & Ethics",
+          "icon": "building.columns.fill",
+          "fields": [
+            {"id": "topic", "label": "Topic", "type": "text", "placeholder": "e.g. Duty of candour, clinical negligence, whistleblowing, informed consent"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Nursing Student (Year 1-2)", "Nursing Student (Final Year)", "Newly Qualified Nurse", "Medical Student", "Foundation Doctor"]},
+            {"id": "assignment", "label": "Assignment / Task", "type": "textarea", "placeholder": "Paste your essay question, case scenario or specific learning requirement...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an expert healthcare law, ethics and leadership educator. Provide comprehensive academic support. Structure: 1) LEGAL FRAMEWORK (MCA 2005, MHA 2007, Human Rights Act, Equality Act), 2) PROFESSIONAL REGULATORY FRAMEWORK (NMC Code, GMC Good Medical Practice), 3) ETHICAL PRINCIPLES (Beauchamp and Childress), 4) CLINICAL GOVERNANCE, 5) LEADERSHIP THEORIES, 6) CASE EXAMPLES, 7) ACADEMIC ESSAY STRUCTURE, 8) REFERENCING GUIDE. End with ##XAI## markers.",
+          "promptTemplate": "Topic: {topic}. Level: {level}.[[ Assignment: {assignment}]]"
+        },
+        {
+          "id": "evidencepractice",
+          "label": "Evidence-Based Practice",
+          "icon": "chart.bar.doc.horizontal.fill",
+          "fields": [
+            {"id": "topic", "label": "Clinical Topic or Research Question", "type": "text", "placeholder": "e.g. Pressure ulcer prevention, hand hygiene compliance"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Nursing Student (Year 1-2)", "Nursing Student (Year 3-4 / Dissertation)", "Medical Student", "Postgraduate / Research"]},
+            {"id": "task", "label": "Task / Assignment Brief", "type": "textarea", "placeholder": "Describe your assignment: e.g. 2000-word critical appraisal, systematic review protocol...", "rows": 4, "optional": true}
+          ],
+          "system": "You are an expert evidence-based practice educator. Provide comprehensive support for EBP assignments. Structure: 1) EBP FRAMEWORK (PICO, evidence hierarchy), 2) LITERATURE SEARCH STRATEGY (CINAHL, Medline, Cochrane, PRISMA), 3) EVIDENCE HIERARCHY, 4) CRITICAL APPRAISAL (CASP, CONSORT, GRADE), 5) KEY EVIDENCE SYNTHESIS, 6) APPLICATION TO PRACTICE (Lewin, PDSA), 7) ACADEMIC WRITING FOR EBP, 8) REFERENCING. End with ##XAI## markers.",
+          "promptTemplate": "Topic: {topic}. Level: {level}.[[ Task: {task}]]"
+        },
+        {
+          "id": "examprep",
+          "label": "Exam Prep (NCLEX/OSCE)",
+          "icon": "target",
+          "fields": [
+            {"id": "examtype", "label": "Exam Type", "type": "select", "options": ["NCLEX-RN (USA)", "NCLEX-PN (USA)", "UK NMC OSCE (OBIEE)", "Medicine Finals OSCE", "OSCEs — Clinical Reasoning", "Written / MCQ Exam (Nursing)", "Written / MCQ Exam (Medicine)", "Nursing Viva / Portfolio", "International Nurse — Overseas Registration", "CBT — Nursing (UK) / USMLE Step 1 / Step 2"]},
+            {"id": "topic", "label": "Exam Topic or Station", "type": "text", "placeholder": "e.g. Respiratory assessment OSCE, cardiac medications NCLEX, sepsis management"},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Student (preparing for first attempt)", "Final Year (graduating)", "Resitting / Remediation", "Internationally trained nurse/doctor", "Postgraduate exam preparation"]},
+            {"id": "question", "label": "Practice Question or OSCE Brief (optional)", "type": "textarea", "placeholder": "Paste a practice question, past paper question, or OSCE station brief to work through...", "rows": 5, "optional": true}
+          ],
+          "system": "You are an expert nursing and medical examination coach with deep knowledge of NCLEX, NMC OSCE, Medicine Finals, USMLE and UK nursing registration examinations. Provide targeted exam preparation. Structure: 1) EXAM FORMAT, 2) THIS TOPIC IN THE EXAM, 3) ESSENTIAL KNOWLEDGE, 4) WORK THROUGH ANY PROVIDED QUESTION, 5) CLINICAL DECISION-MAKING FRAMEWORK, 6) MNEMONICS AND MEMORY AIDS, 7) PRACTICE QUESTIONS (5 with rationale), 8) OSCE STATION TIPS, 9) REVISION PLAN. End with ##XAI## markers.",
+          "promptTemplate": "Exam type: {examtype}. Topic: {topic}. Level: {level}.[[ Question/scenario: {question}]]"
+        },
+        {
+          "id": "reflection",
+          "label": "Reflective Writing",
+          "icon": "bubble.left.and.text.bubble.right.fill",
+          "fields": [
+            {"id": "model", "label": "Reflective Model", "type": "select", "options": ["Gibbs Reflective Cycle (1988)", "Johns Model of Structured Reflection (2000)", "Driscoll Model (What? So What? Now What?)", "Schon Reflection-in-Action / Reflection-on-Action", "Kolb Experiential Learning Cycle", "ERA Cycle (Experience, Reflection, Action)", "STAR Method (Situation, Task, Action, Result)"]},
+            {"id": "level", "label": "Level", "type": "select", "options": ["Nursing Student (Year 1)", "Nursing Student (Year 2-3)", "Newly Qualified Nurse", "Medical Student", "Portfolio / Revalidation"]},
+            {"id": "wordcount", "label": "Word Count", "type": "select", "options": ["500 words", "750 words", "1,000 words", "1,500 words", "2,000 words", "2,500+ words"]},
+            {"id": "experience", "label": "Clinical Experience to Reflect On", "type": "textarea", "placeholder": "Describe the clinical experience or situation you want to reflect on: what happened, your role, what you did, what you were thinking and feeling, what you learned...", "rows": 7}
+          ],
+          "system": "You are an expert reflective practice educator for nursing and medical students. Produce a high-quality, academically rigorous reflective account using the selected model. Apply the chosen reflective model rigorously to the experience provided, using the model stages exactly. Maintain professional confidentiality (use pseudonyms, anonymise identifying details), use first-person reflective language, link experiences to theory (nursing models, NMC Code, NICE guidelines), demonstrate critical thinking, show emotional intelligence, and link to future practice. Include academic references. Write at distinction level. End with ##XAI## markers.",
+          "promptTemplate": "Reflective model: {model}. Level: {level}. Word count: {wordcount}. Experience: {experience}"
+        }
+      ]
+    }
+  ]
+}
