@@ -23,6 +23,12 @@ private final class MockAPIClient: APIClientProtocol {
         sentEndpoints.append(endpoint)
         if let error { throw error }
     }
+
+    func sendForData(_ endpoint: Endpoint) async throws -> Data {
+        sentEndpoints.append(endpoint)
+        if let error { throw error }
+        return Data()
+    }
 }
 
 final class AuthAPIServiceTests: XCTestCase {

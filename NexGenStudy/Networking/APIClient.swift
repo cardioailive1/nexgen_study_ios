@@ -5,6 +5,7 @@ import Foundation
 protocol APIClientProtocol {
     func send<T: Decodable>(_ endpoint: Endpoint, as type: T.Type) async throws -> T
     func send(_ endpoint: Endpoint) async throws
+    func sendForData(_ endpoint: Endpoint) async throws -> Data
 }
 
 struct RefreshResponse: Decodable {
@@ -60,6 +61,10 @@ final class APIClient: APIClientProtocol {
 
     func send(_ endpoint: Endpoint) async throws {
         _ = try await perform(endpoint, allowRefresh: true)
+    }
+
+    func sendForData(_ endpoint: Endpoint) async throws -> Data {
+        try await perform(endpoint, allowRefresh: true)
     }
 
     // MARK: - Private

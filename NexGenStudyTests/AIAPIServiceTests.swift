@@ -12,6 +12,7 @@ private final class MockAIClient: APIClientProtocol {
         return try JSONDecoder().decode(T.self, from: Data(json.utf8))
     }
     func send(_ endpoint: Endpoint) async throws { lastEndpoint = endpoint; if let error { throw error } }
+    func sendForData(_ endpoint: Endpoint) async throws -> Data { lastEndpoint = endpoint; if let error { throw error }; return Data() }
 }
 
 final class AIAPIServiceTests: XCTestCase {
