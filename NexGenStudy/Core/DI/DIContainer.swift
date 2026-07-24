@@ -8,9 +8,11 @@ final class DIContainer {
 
     let authManager: AuthenticationManager
     let catalog: ToolCatalogStore
+    let savedStore: SavedOutputStore
 
     private init() {
         authManager = AuthenticationManager()
         catalog = ToolCatalogStore()
+        savedStore = SavedOutputStore()
     }
 }
