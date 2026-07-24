@@ -1,12 +1,17 @@
 import SwiftUI
 
-/// Application entry point. Wiring is added in Task 15.
+/// Application entry point.
 @main
 struct NexGenStudyApp: App {
+    @StateObject private var appState = AppState()
+
     var body: some Scene {
         WindowGroup {
-            Text("NexGen Study")
+            ContentView()
+                .environmentObject(appState)
+                .environmentObject(appState.authManager)
                 .preferredColorScheme(.dark)
+                .tint(AppColor.accent)
         }
     }
 }
