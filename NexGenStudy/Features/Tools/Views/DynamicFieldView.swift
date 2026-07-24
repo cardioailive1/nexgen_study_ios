@@ -1,9 +1,13 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Renders one catalog field bound to its value string.
 struct DynamicFieldView: View {
     let field: Field
     @Binding var value: String
+
+    @State private var importing = false
+    @State private var importNote: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -17,14 +21,43 @@ struct DynamicFieldView: View {
             case .select:
                 selectMenu
             case .textarea, .upload:
+                attachButton
                 textArea
             }
+        }
+    }
 
-            if field.type == .upload {
-                Text("Paste text below (file upload arrives in a later release).")
+    private var attachButton: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Button {
+                importing = true
+            } label: {
+                Label("Attach file", systemImage: "paperclip")
+                    .font(AppFont.caption())
+                    .foregroundStyle(AppColor.accent)
+            }
+            if let importNote {
+                Text(importNote)
                     .font(AppFont.caption())
                     .foregroundStyle(AppColor.muted)
             }
+        }
+        .fileImporter(isPresented: $importing,
+                      allowedContentTypes: [.pdf, .plainText, .commaSeparatedText, .json, .rtf, .text],
+                      allowsMultipleSelection: false) { result in
+            handleImport(result)
+        }
+    }
+
+    private func handleImport(_ result: Result<[URL], Error>) {
+        guard case let .success(urls) = result, let url = urls.first else { return }
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        if let text = DocumentTextExtractor.text(from: url), !text.isEmpty {
+            value = value.isEmpty ? text : value + "\n\n" + text
+            importNote = "Added \(url.lastPathComponent)."
+        } else {
+            importNote = "Couldn't read that file. Paste the text instead."
         }
     }
 
