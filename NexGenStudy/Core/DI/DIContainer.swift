@@ -9,10 +9,13 @@ final class DIContainer {
     let authManager: AuthenticationManager
     let catalog: ToolCatalogStore
     let savedStore: SavedOutputStore
+    let subscriptions: SubscriptionManager
 
     private init() {
         authManager = AuthenticationManager()
         catalog = ToolCatalogStore()
         savedStore = SavedOutputStore()
+        let auth = authManager
+        subscriptions = SubscriptionManager(onEntitlementChange: { await auth.refreshCurrentUser() })
     }
 }
