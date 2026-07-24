@@ -8,7 +8,7 @@ struct MainTabView: View {
                 .tabItem { Label("Tools", systemImage: "square.grid.2x2.fill") }
             SavedListView()
                 .tabItem { Label("Saved", systemImage: "bookmark.fill") }
-            AccountView()
+            SettingsView()
                 .tabItem { Label("Account", systemImage: "person.circle.fill") }
         }
         .tint(AppColor.accent)
