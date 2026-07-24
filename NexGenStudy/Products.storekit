@@ -1,0 +1,48 @@
+{
+  "identifier" : "A1B2C3D4",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : { "_applicationInternalID" : "0", "_developerTeamID" : "W9464NC4J7" },
+  "subscriptionGroups" : [
+    {
+      "id" : "21500001",
+      "localizations" : [],
+      "name" : "NexGen Study",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [], "codeOffers" : [],
+          "displayPrice" : "5.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "21510001",
+          "introductoryOffer" : null,
+          "localizations" : [
+            { "description" : "Unlimited AI outputs and all study tools.", "displayName" : "Scholar", "locale" : "en_US" }
+          ],
+          "productID" : "nexgen.study.scholar.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Scholar Monthly",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [], "codeOffers" : [],
+          "displayPrice" : "11.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "21510002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            { "description" : "Everything in Scholar plus NexGen Notebook and document analysis.", "displayName" : "Researcher", "locale" : "en_US" }
+          ],
+          "productID" : "nexgen.study.researcher.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Researcher Monthly",
+          "subscriptionGroupID" : "21500001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : { "major" : 3, "minor" : 0 }
+}

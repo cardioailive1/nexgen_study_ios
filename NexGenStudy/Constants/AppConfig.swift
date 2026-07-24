@@ -29,4 +29,14 @@ enum AppConfig {
 
     static let minPasswordLength = 8
     static let passwordHint = "At least 8 characters, with an uppercase letter, a lowercase letter and a number."
+
+    // MARK: - Subscriptions
+
+    /// Apple's standard EULA, used for the required functional EULA link in the
+    /// purchase flow (guideline 3.1.2(c)).
+    static let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    static let privacyPolicyURL = URL(string: "https://corverxis.com/privacy")!
+
+    /// Standard auto-renewable subscription terms shown in the purchase flow.
+    static let subscriptionTerms = "Payment is charged to your Apple Account at confirmation of purchase. Subscriptions renew automatically for the same price and period unless auto-renew is turned off at least 24 hours before the current period ends. Manage or cancel in your Apple Account settings."
 }
