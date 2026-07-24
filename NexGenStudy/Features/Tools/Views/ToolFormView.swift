@@ -41,7 +41,7 @@ struct ToolFormView: View {
         .navigationTitle(subTool.label)
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $viewModel.result) { result in
-            OutputView(result: result)
+            OutputRouterView(result: result)
         }
     }
 
