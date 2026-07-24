@@ -4,9 +4,15 @@ import Foundation
 final class ToolFormViewModel: ObservableObject {
     let subTool: SubTool
     @Published var values: [String: String]
+    @Published private(set) var isGenerating = false
+    @Published private(set) var errorMessage: String?
+    @Published var result: GenerationResult?
 
-    init(subTool: SubTool) {
+    private let service: AIServicing
+
+    init(subTool: SubTool, service: AIServicing = AIAPIService()) {
         self.subTool = subTool
+        self.service = service
         var seed: [String: String] = [:]
         for field in subTool.fields {
             if field.type == .select, let first = field.options?.first {
@@ -19,7 +25,7 @@ final class ToolFormViewModel: ObservableObject {
     }
 
     var canGenerate: Bool {
-        subTool.fields.allSatisfy { field in
+        !isGenerating && subTool.fields.allSatisfy { field in
             field.optional || !(values[field.id] ?? "").trimmingCharacters(in: .whitespaces).isEmpty
         }
     }
@@ -30,5 +36,20 @@ final class ToolFormViewModel: ObservableObject {
 
     var promptTooLong: Bool {
         builtPrompt().count > AppConfig.maxPromptCharacters
+    }
+
+    func generate(tool: String) async {
+        errorMessage = nil
+        isGenerating = true
+        defer { isGenerating = false }
+        do {
+            result = try await service.generate(
+                tool: tool, subTool: subTool.id,
+                prompt: builtPrompt(), system: subTool.system
+            )
+        } catch {
+            errorMessage = (error as? LocalizedError)?.errorDescription
+                ?? "Generation failed. Please try again."
+        }
     }
 }

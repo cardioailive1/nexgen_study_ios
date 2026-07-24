@@ -22,13 +22,17 @@ struct ToolFormView: View {
                     DynamicFieldView(field: field, value: binding(for: field.id))
                 }
 
+                if let error = viewModel.errorMessage {
+                    InlineErrorBanner(message: error)
+                }
                 if viewModel.promptTooLong {
                     InlineErrorBanner(message: "That input is too long. Please shorten it.")
                 }
 
                 PrimaryButton(title: "Generate",
+                              isLoading: viewModel.isGenerating,
                               isEnabled: viewModel.canGenerate && !viewModel.promptTooLong) {
-                    // P3: call AIAPIService with viewModel.builtPrompt() + subTool.system.
+                    Task { await viewModel.generate(tool: tool.id) }
                 }
             }
             .padding(Spacing.lg)
@@ -36,6 +40,9 @@ struct ToolFormView: View {
         .background(AppColor.backgroundGradient.ignoresSafeArea())
         .navigationTitle(subTool.label)
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(item: $viewModel.result) { result in
+            OutputView(result: result)
+        }
     }
 
     private func binding(for id: String) -> Binding<String> {
