@@ -3,9 +3,11 @@ import SwiftUI
 /// Displays a finished generation: markdown body plus a collapsible XAI panel.
 struct OutputView: View {
     let result: GenerationResult
+    var readOnly: Bool = false
 
     @State private var showXAI = false
     @State private var copied = false
+    @State private var saved = false
     @State private var shareItem: ShareItem?
 
     var body: some View {
@@ -68,6 +70,17 @@ struct OutputView: View {
                 Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
                     .font(AppFont.caption())
                     .foregroundStyle(copied ? AppColor.success : AppColor.text)
+            }
+            if !readOnly {
+                Button {
+                    DIContainer.shared.savedStore.save(result)
+                    withAnimation { saved = true }
+                } label: {
+                    Label(saved ? "Saved" : "Save", systemImage: saved ? "checkmark" : "bookmark")
+                        .font(AppFont.caption())
+                        .foregroundStyle(saved ? AppColor.success : AppColor.text)
+                }
+                .disabled(saved)
             }
         }
     }
