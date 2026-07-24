@@ -62,6 +62,8 @@ final class PasswordResetViewModel: ObservableObject {
             noticeMessage = "Password updated. You can sign in now."
             stage = .done
         } catch {
+            // Keep the user on the token-entry screen so they can retry.
+            stage = .enterToken
             errorMessage = (error as? LocalizedError)?.errorDescription
                 ?? "Something went wrong. Please try again."
         }
