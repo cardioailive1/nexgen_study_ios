@@ -46,7 +46,7 @@ final class APIClient: APIClientProtocol {
     init(session: URLSession = .shared) {
         self.session = session
         let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
+        decoder.dateDecodingStrategy = .nexgenISO8601
         self.decoder = decoder
     }
 
@@ -55,6 +55,7 @@ final class APIClient: APIClientProtocol {
         do {
             return try decoder.decode(T.self, from: data)
         } catch {
+            Self.logJSON("← DECODE FAILED \(type)", data)
             throw NetworkError.decoding
         }
     }
@@ -78,6 +79,7 @@ final class APIClient: APIClientProtocol {
         let request = try endpoint.urlRequest()
         if AppConfig.networkLoggingEnabled {
             print("→ \(request.httpMethod ?? "") \(request.url?.absoluteString ?? "")")
+            Self.logJSON("  body:", request.httpBody)
         }
 
         let data: Data
@@ -90,6 +92,10 @@ final class APIClient: APIClientProtocol {
 
         guard let http = response as? HTTPURLResponse else {
             throw NetworkError.invalidResponse
+        }
+
+        if !(200...299).contains(http.statusCode) {
+            Self.logJSON("← \(http.statusCode) FAILED \(request.url?.path ?? "")", data)
         }
 
         switch http.statusCode {
@@ -134,6 +140,20 @@ final class APIClient: APIClientProtocol {
         }
     }
 
+    /// Logs a JSON body as a foundation object (`[String: Any]` / array) so it
+    /// prints readably, falling back to a UTF-8 string. Gated by the caller on
+    /// `AppConfig.networkLoggingEnabled` (a debug flag), except it re-checks so
+    /// it stays a no-op in release. NOTE: request bodies include credentials on
+    /// auth calls — keep `networkLoggingEnabled` off outside debug builds.
+    private static func logJSON(_ label: String, _ data: Data?) {
+        guard AppConfig.networkLoggingEnabled, let data, !data.isEmpty else { return }
+        if let object = try? JSONSerialization.jsonObject(with: data) {
+            print("\(label) \(object)")
+        } else {
+            print("\(label) \(String(data: data, encoding: .utf8) ?? "<\(data.count) bytes>")")
+        }
+    }
+
     /// Express error bodies are `{ "error": "..." }`.
     private static func message(from data: Data) -> String? {
         struct Body: Decodable { let error: String? }
@@ -151,4 +171,33 @@ final class APIClient: APIClientProtocol {
         }
         return [message(from: data)].compactMap { $0 }
     }
+}
+
+extension JSONDecoder.DateDecodingStrategy {
+    /// ISO8601 that accepts dates with or without fractional seconds. The backend
+    /// (Prisma / JS `toISOString()`) emits `2026-08-01T00:00:00.000Z`, which the
+    /// stock `.iso8601` strategy rejects — decoding any date field then fails and,
+    /// on `/users/me`, silently signs the user out. Try the fractional formatter
+    /// first, then plain.
+    static let nexgenISO8601: Self = .custom { decoder in
+        let string = try decoder.singleValueContainer().decode(String.self)
+        if let date = iso8601Fractional.date(from: string) { return date }
+        if let date = iso8601Plain.date(from: string) { return date }
+        throw DecodingError.dataCorrupted(
+            .init(codingPath: decoder.codingPath,
+                  debugDescription: "Expected an ISO8601 date, got \(string).")
+        )
+    }
+
+    private static let iso8601Fractional: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return f
+    }()
+
+    private static let iso8601Plain: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime]
+        return f
+    }()
 }

@@ -15,9 +15,10 @@ struct PlanCardView: View {
                         .font(AppFont.headline())
                         .foregroundStyle(AppColor.text)
                     if isCurrent {
-                        Text("CURRENT")
+                        Label("SELECTED", systemImage: "checkmark.circle.fill")
+                            .labelStyle(.titleAndIcon)
                             .font(AppFont.caption())
-                            .foregroundStyle(AppColor.muted)
+                            .foregroundStyle(AppColor.accent)
                     }
                     Spacer()
                     Text(product.displayPrice)
@@ -33,10 +34,13 @@ struct PlanCardView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(AppColor.surface)
             .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
-            .overlay(RoundedRectangle(cornerRadius: Radius.lg).stroke(AppColor.border, lineWidth: 1))
+            .overlay(
+                RoundedRectangle(cornerRadius: Radius.lg)
+                    .stroke(isCurrent ? AppColor.accent : AppColor.border,
+                            lineWidth: isCurrent ? 2 : 1)
+            )
         }
         .buttonStyle(.plain)
         .disabled(isCurrent)
-        .opacity(isCurrent ? 0.6 : 1)
     }
 }

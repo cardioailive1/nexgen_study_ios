@@ -5,7 +5,7 @@ final class UserEntityTests: XCTestCase {
 
     private func decoder() -> JSONDecoder {
         let d = JSONDecoder()
-        d.dateDecodingStrategy = .iso8601
+        d.dateDecodingStrategy = .nexgenISO8601   // same strategy the app uses
         return d
     }
 
@@ -45,6 +45,15 @@ final class UserEntityTests: XCTestCase {
     func testPlanRankOrdersTrialBelowScholarBelowResearcher() {
         XCTAssertLessThan(Plan.trial.rank, Plan.scholar.rank)
         XCTAssertLessThan(Plan.scholar.rank, Plan.researcher.rank)
+    }
+
+    // The subscription gate hinges on this: only paid tiers (and internal admin)
+    // reach the app; trial — the backend's unpaid default — hits the wall.
+    func testPlanIsActiveOnlyForPaidTiersAndAdmin() {
+        XCTAssertFalse(Plan.trial.isActive)
+        XCTAssertTrue(Plan.scholar.isActive)
+        XCTAssertTrue(Plan.researcher.isActive)
+        XCTAssertTrue(Plan.admin.isActive)
     }
 }
 

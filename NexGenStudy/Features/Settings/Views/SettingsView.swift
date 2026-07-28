@@ -1,15 +1,15 @@
 import SwiftUI
 
-/// The Account tab: profile, subscription, security, privacy, and sign out.
+/// The Account tab: profile, plan & billing, privacy, about, and account actions.
 struct SettingsView: View {
     @EnvironmentObject private var authManager: AuthenticationManager
+    @EnvironmentObject private var subscriptions: SubscriptionManager
 
-    @State private var showMFA = false
     @State private var showUpgrade = false
+    @State private var showManage = false
     @State private var showPrivacy = false
     @State private var showDelete = false
     @State private var shareItem: ShareItem?
-    @State private var marketingConsent = false
     @State private var exportError: String?
 
     private let compliance = ComplianceAPIService()
@@ -18,84 +18,140 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 profileSection
-                subscriptionSection
-                securitySection
+                billingSection
                 privacySection
                 aboutSection
-                signOutSection
+                accountSection
             }
             .scrollContentBackground(.hidden)
             .background(AppColor.backgroundGradient.ignoresSafeArea())
-            .navigationTitle("Account")
-            .sheet(isPresented: $showMFA) {
-                MFASettingsView(isEnabled: authManager.currentUser?.mfaEnabled ?? false)
-            }
+            .navigationTitle("Settings")
             .sheet(isPresented: $showUpgrade) { UpgradeWallView(message: nil) }
             .sheet(isPresented: $showPrivacy) { PrivacyPolicyView() }
             .sheet(isPresented: $showDelete) { DeleteAccountView() }
             .sheet(item: $shareItem) { ShareSheet(items: [$0.url]) }
+            .manageSubscriptionsSheet(isPresented: $showManage)
+            .task { await subscriptions.loadProducts() }
         }
     }
 
+    // MARK: - Profile
+
     private var profileSection: some View {
         Section {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
+            VStack(spacing: Spacing.sm) {
+                Text(initials)
+                    .font(AppFont.title())
+                    .foregroundStyle(AppColor.background)
+                    .frame(width: 76, height: 76)
+                    .background(AppColor.accentGradient)
+                    .clipShape(Circle())
                 Text(authManager.currentUser?.fullName ?? "—")
                     .font(AppFont.headline()).foregroundStyle(AppColor.text)
                 Text(authManager.currentUser?.email ?? "")
                     .font(AppFont.caption()).foregroundStyle(AppColor.muted)
             }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Spacing.sm)
         }
-        .listRowBackground(AppColor.surface)
+        .listRowBackground(Color.clear)
     }
 
-    private var subscriptionSection: some View {
-        Section("Subscription") {
+    // MARK: - Plans & Billing
+
+    private var billingSection: some View {
+        Section("Plans & Billing") {
             HStack {
-                Text("Plan")
+                Text("Current plan")
                 Spacer()
-                Text(authManager.currentUser?.plan.displayName ?? "—").foregroundStyle(AppColor.accent)
+                Text("\((subscriptions.currentPlan ?? authManager.currentUser?.plan)?.displayName ?? "—") plan")
+                    .foregroundStyle(AppColor.accent)
             }
-            if authManager.currentUser?.plan == .trial {
-                Button { showUpgrade = true } label: {
-                    Label("Upgrade", systemImage: "arrow.up.circle.fill").foregroundStyle(AppColor.accent)
-                }
+            renewalRow
+            Button { showUpgrade = true } label: {
+                Label("Change plan", systemImage: "arrow.up.right.square")
+            }
+            Button { showManage = true } label: {
+                Label("Manage Subscription", systemImage: "creditcard")
+            }
+            Button { Task { await subscriptions.restore() } } label: {
+                Label("Restore Purchases", systemImage: "arrow.clockwise")
             }
         }
+        .tint(AppColor.accent)
+        .foregroundStyle(AppColor.text)
         .listRowBackground(AppColor.surface)
     }
 
-    private var securitySection: some View {
-        Section("Security") {
-            Button { showMFA = true } label: {
-                HStack {
-                    Label("Two-Factor Authentication", systemImage: "lock.shield")
-                    Spacer()
-                    Text(authManager.currentUser?.mfaEnabled == true ? "On" : "Off")
-                        .font(AppFont.caption())
-                        .foregroundStyle(authManager.currentUser?.mfaEnabled == true ? AppColor.success : AppColor.muted)
-                }
-                .foregroundStyle(AppColor.text)
+    /// Renewal / expiry line, driven by StoreKit's renewal snapshot. Hidden when
+    /// there is no local auto-renewable subscription to describe.
+    @ViewBuilder
+    private var renewalRow: some View {
+        if let r = subscriptions.renewalState {
+            HStack {
+                Text(renewalLabel(r))
+                Spacer()
+                Text(renewalValue(r)).foregroundStyle(r.hasBillingIssue ? AppColor.danger : AppColor.dim)
             }
         }
-        .listRowBackground(AppColor.surface)
     }
+
+    private func renewalLabel(_ r: SubscriptionManager.RenewalState) -> String {
+        if r.hasBillingIssue { return "Billing" }
+        if r.pendingPlan != nil { return "Switches to" }
+        return r.willAutoRenew ? "Renews" : "Expires"
+    }
+
+    private func renewalValue(_ r: SubscriptionManager.RenewalState) -> String {
+        if r.hasBillingIssue { return "Payment issue" }
+        let date = r.expirationDate.map { $0.formatted(.dateTime.month(.abbreviated).day().year()) } ?? "—"
+        if let pending = r.pendingPlan { return "\(pending.displayName), \(date)" }
+        return date
+    }
+
+    // MARK: - Data & Privacy
 
     private var privacySection: some View {
         Section("Data & Privacy") {
-            Toggle("Marketing emails", isOn: $marketingConsent)
-                .tint(AppColor.accent)
-                .onChange(of: marketingConsent) { _, newValue in
-                    Task { try? await compliance.setMarketingConsent(newValue) }
-                }
             Button { showPrivacy = true } label: {
-                Label("Privacy Policy", systemImage: "hand.raised").foregroundStyle(AppColor.text)
+                Label("Privacy Policy", systemImage: "hand.raised")
+            }
+            Link(destination: AppConfig.termsOfUseURL) {
+                Label("Terms of Use (EULA)", systemImage: "doc.text")
             }
             Button { Task { await exportData() } } label: {
-                Label("Export My Data", systemImage: "square.and.arrow.up").foregroundStyle(AppColor.text)
+                Label("Export My Data", systemImage: "square.and.arrow.up")
             }
             if let exportError {
                 Text(exportError).font(AppFont.caption()).foregroundStyle(AppColor.danger)
+            }
+        }
+        .tint(AppColor.accent)
+        .foregroundStyle(AppColor.text)
+        .listRowBackground(AppColor.surface)
+    }
+
+    // MARK: - About
+
+    private var aboutSection: some View {
+        Section("About") {
+            HStack { Text("Version"); Spacer(); Text("1.0.0").foregroundStyle(AppColor.muted) }
+            Link(destination: URL(string: "https://corverxis.com")!) {
+                Label("corverxis.com", systemImage: "globe")
+            }
+        }
+        .tint(AppColor.accent)
+        .foregroundStyle(AppColor.text)
+        .listRowBackground(AppColor.surface)
+    }
+
+    // MARK: - Account
+
+    private var accountSection: some View {
+        Section("Account") {
+            Button { Task { await authManager.signOut() } } label: {
+                Label("Sign Out", systemImage: "rectangle.portrait.and.arrow.right")
+                    .foregroundStyle(AppColor.text)
             }
             Button(role: .destructive) { showDelete = true } label: {
                 Label("Delete Account", systemImage: "trash")
@@ -104,23 +160,12 @@ struct SettingsView: View {
         .listRowBackground(AppColor.surface)
     }
 
-    private var aboutSection: some View {
-        Section("About") {
-            HStack { Text("Version"); Spacer(); Text("1.0.0").foregroundStyle(AppColor.muted) }
-            Link(destination: URL(string: "https://corverxis.com")!) {
-                Label("corverxis.com", systemImage: "globe").foregroundStyle(AppColor.text)
-            }
-        }
-        .listRowBackground(AppColor.surface)
-    }
+    // MARK: - Helpers
 
-    private var signOutSection: some View {
-        Section {
-            Button(role: .destructive) { Task { await authManager.signOut() } } label: {
-                Label("Sign Out", systemImage: "rectangle.portrait.and.arrow.right")
-            }
-        }
-        .listRowBackground(AppColor.surface)
+    private var initials: String {
+        let parts = (authManager.currentUser?.fullName ?? "").split(separator: " ")
+        let letters = parts.prefix(2).compactMap(\.first)
+        return letters.isEmpty ? "?" : String(letters).uppercased()
     }
 
     private func exportData() async {
