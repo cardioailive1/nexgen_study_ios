@@ -17,6 +17,15 @@ struct LoginRequest: Encodable {
     let mfaCode: String?
 }
 
+struct AppleSignInRequest: Encodable {
+    let identityToken: String
+    /// Raw nonce the backend checks against the token's `nonce` claim.
+    let nonce: String
+    /// Present only on the user's first authorization; nil on every one after.
+    let fullName: String?
+    let email: String?
+}
+
 struct ForgotPasswordRequest: Encodable {
     let email: String
 }

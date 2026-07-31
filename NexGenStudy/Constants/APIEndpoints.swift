@@ -5,6 +5,7 @@ enum APIEndpoints {
     enum Auth {
         static let register       = "api/auth/register"
         static let login          = "api/auth/login"
+        static let apple          = "api/auth/apple"
         static let refresh        = "api/auth/refresh"
         static let logout         = "api/auth/logout"
         static let forgotPassword = "api/auth/forgot-password"

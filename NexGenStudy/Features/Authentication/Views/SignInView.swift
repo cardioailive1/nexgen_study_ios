@@ -38,6 +38,8 @@ struct SignInView: View {
                 .font(AppFont.caption())
                 .foregroundStyle(AppColor.accent)
                 .frame(maxWidth: .infinity, alignment: .center)
+
+            AppleSignInButton()
         }
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()

@@ -89,6 +89,22 @@ final class AuthenticationManager: ObservableObject {
         }
     }
 
+    func signInWithApple(identityToken: String, rawNonce: String, fullName: String?, email: String?) async throws {
+        state = .authenticating
+        do {
+            let outcome = try await service.signInWithApple(
+                identityToken: identityToken, nonce: rawNonce, fullName: fullName, email: email
+            )
+            guard case let .session(user, token) = outcome else {
+                throw NetworkError.unauthorized
+            }
+            store(token: token, user: user)
+        } catch {
+            state = .unauthenticated
+            throw error
+        }
+    }
+
     func submitMFACode(_ code: String) async throws {
         guard let credentials = pendingCredentials else {
             throw NetworkError.unauthorized

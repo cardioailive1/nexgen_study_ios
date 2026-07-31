@@ -4,6 +4,7 @@ import Foundation
 protocol AuthAPIServicing {
     func register(email: String, password: String, fullName: String) async throws -> String
     func login(email: String, password: String, mfaCode: String?) async throws -> LoginOutcome
+    func signInWithApple(identityToken: String, nonce: String, fullName: String?, email: String?) async throws -> LoginOutcome
     func logout() async throws
     func forgotPassword(email: String) async throws
     func resetPassword(token: String, password: String) async throws
@@ -37,6 +38,18 @@ final class AuthAPIService: AuthAPIServicing {
             return .session(user: user, accessToken: token)
         }
         return .mfaRequired
+    }
+
+    func signInWithApple(identityToken: String, nonce: String, fullName: String?, email: String?) async throws -> LoginOutcome {
+        let endpoint = try Endpoint.json(
+            APIEndpoints.Auth.apple, .post,
+            body: AppleSignInRequest(identityToken: identityToken, nonce: nonce, fullName: fullName, email: email)
+        )
+        let response = try await client.send(endpoint, as: LoginResponse.self)
+        guard let user = response.user, let token = response.accessToken else {
+            throw NetworkError.unauthorized
+        }
+        return .session(user: user, accessToken: token)
     }
 
     func logout() async throws {

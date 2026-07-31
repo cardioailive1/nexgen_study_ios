@@ -53,6 +53,8 @@ struct CreateAccountView: View {
             ) {
                 Task { await viewModel.submit(using: authManager) }
             }
+
+            AppleSignInButton()
         }
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
