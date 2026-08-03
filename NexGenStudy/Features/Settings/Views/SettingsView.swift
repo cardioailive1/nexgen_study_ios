@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var showManage = false
     @State private var showPrivacy = false
     @State private var showDelete = false
+    @State private var showMFA = false
     @State private var shareItem: ShareItem?
     @State private var exportError: String?
 
@@ -19,6 +20,8 @@ struct SettingsView: View {
             List {
                 profileSection
                 billingSection
+                usageSection
+                securitySection
                 privacySection
                 aboutSection
                 accountSection
@@ -29,6 +32,9 @@ struct SettingsView: View {
             .sheet(isPresented: $showUpgrade) { UpgradeWallView(message: nil) }
             .sheet(isPresented: $showPrivacy) { PrivacyPolicyView() }
             .sheet(isPresented: $showDelete) { DeleteAccountView() }
+            .sheet(isPresented: $showMFA) {
+                MFASettingsView(isEnabled: authManager.currentUser?.mfaEnabled ?? false)
+            }
             .sheet(item: $shareItem) { ShareSheet(items: [$0.url]) }
             .manageSubscriptionsSheet(isPresented: $showManage)
             .task { await subscriptions.loadProducts() }
@@ -109,6 +115,42 @@ struct SettingsView: View {
         return date
     }
 
+    // MARK: - Usage
+
+    private var usageSection: some View {
+        Section("Usage") {
+            HStack {
+                Label("Total Generations", systemImage: "sparkles")
+                Spacer()
+                Text("\(authManager.currentUser?.totalGenerations ?? 0)")
+                    .foregroundStyle(AppColor.muted)
+            }
+        }
+        .tint(AppColor.accent)
+        .foregroundStyle(AppColor.text)
+        .listRowBackground(AppColor.surface)
+    }
+
+    // MARK: - Security
+
+    private var securitySection: some View {
+        Section("Security") {
+            Button { showMFA = true } label: {
+                HStack {
+                    Label("Two-Factor Authentication", systemImage: "lock.shield")
+                    Spacer()
+                    let on = authManager.currentUser?.mfaEnabled ?? false
+                    Text(on ? "On" : "Off")
+                        .font(AppFont.caption())
+                        .foregroundStyle(on ? AppColor.accent : AppColor.muted)
+                }
+            }
+        }
+        .tint(AppColor.accent)
+        .foregroundStyle(AppColor.text)
+        .listRowBackground(AppColor.surface)
+    }
+
     // MARK: - Data & Privacy
 
     private var privacySection: some View {
@@ -138,6 +180,9 @@ struct SettingsView: View {
             HStack { Text("Version"); Spacer(); Text("1.0.0").foregroundStyle(AppColor.muted) }
             Link(destination: URL(string: "https://corverxis.com")!) {
                 Label("corverxis.com", systemImage: "globe")
+            }
+            Link(destination: URL(string: "mailto:support@corverxis.com")!) {
+                Label("support@corverxis.com", systemImage: "envelope")
             }
         }
         .tint(AppColor.accent)

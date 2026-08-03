@@ -39,6 +39,12 @@ struct UpgradeWallView: View {
                             .multilineTextAlignment(.center)
                     }
 
+                    if subscriptions.isLoadingProducts && subscriptions.products.isEmpty {
+                        ProgressView()
+                            .tint(AppColor.accent)
+                            .padding(.vertical, Spacing.lg)
+                    }
+
                     ForEach(subscriptions.products, id: \.id) { product in
                         PlanCardView(product: product, isCurrent: isCurrent(product)) {
                             Task { await buy(product) }

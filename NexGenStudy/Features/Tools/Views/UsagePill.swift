@@ -8,6 +8,8 @@ struct UsagePill: View {
         if let snapshot {
             Text(label(for: snapshot))
                 .font(AppFont.caption())
+                .lineLimit(1)
+                .fixedSize()
                 .foregroundStyle(AppColor.accent)
                 .padding(.horizontal, Spacing.md)
                 .padding(.vertical, Spacing.xs)

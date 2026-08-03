@@ -11,7 +11,7 @@
       "subscriptions" : [
         {
           "adHocOffers" : [], "codeOffers" : [],
-          "displayPrice" : "5.99",
+          "displayPrice" : "29.99",
           "familyShareable" : false,
           "groupNumber" : 2,
           "internalID" : "21510001",
@@ -27,7 +27,7 @@
         },
         {
           "adHocOffers" : [], "codeOffers" : [],
-          "displayPrice" : "11.99",
+          "displayPrice" : "59.99",
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "21510002",

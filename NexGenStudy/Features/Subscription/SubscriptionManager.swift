@@ -8,6 +8,9 @@ final class SubscriptionManager: ObservableObject {
     @Published private(set) var products: [Product] = []
     @Published private(set) var purchaseError: String?
     @Published private(set) var isPurchasing = false
+    /// True while the first product fetch is in flight, so the paywall can show a
+    /// spinner instead of a blank list.
+    @Published private(set) var isLoadingProducts = false
     /// Renewal snapshot for the active subscription, read from StoreKit. `nil`
     /// when there is no active auto-renewable subscription on this Apple Account.
     @Published private(set) var renewalState: RenewalState?
@@ -55,9 +58,18 @@ final class SubscriptionManager: ObservableObject {
     deinit { updatesTask?.cancel() }
 
     func loadProducts() async {
+        isLoadingProducts = true
+        defer { isLoadingProducts = false }
         do {
             products = try await Product.products(for: StudyProduct.allCases.map(\.rawValue))
                 .sorted { $0.price < $1.price }
+            // An empty result is not an error from StoreKit's view, but it means
+            // the App Store returned no matching products (IDs not approved / not
+            // "Ready to Submit", or agreements not active). Surface it instead of
+            // showing a blank paywall.
+            purchaseError = products.isEmpty
+                ? "No subscription options are available right now. Please try again later."
+                : nil
             await refreshRenewalStatus()
         } catch {
             purchaseError = "Couldn't load subscription options."
