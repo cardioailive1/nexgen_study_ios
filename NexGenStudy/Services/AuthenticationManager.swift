@@ -65,8 +65,12 @@ final class AuthenticationManager: ObservableObject {
                 Endpoint(path: APIEndpoints.Users.me), as: UserResponse.self
             )
             state = .authenticated(response.user)
-        } catch {
+        } catch NetworkError.unauthorized {
             clearSession()
+        } catch {
+            // Server or transport failure — the token may still be good, so keep
+            // the session. Only a 401 means it is genuinely dead.
+            if !isAuthenticated { state = .unauthenticated }
         }
     }
 
