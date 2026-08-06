@@ -163,15 +163,17 @@ final class SubscriptionManager: ObservableObject {
     /// refreshes `renewalState` (Apple's truth) even if the backend call fails.
     private func syncActiveEntitlement() async {
         var activeJWS: String?
+        var activeProductID: String?
         for await entitlement in Transaction.currentEntitlements {
             guard case .verified(let txn) = entitlement,
                   txn.productType == .autoRenewable,
                   SubscriptionEntitlement.plan(forProductID: txn.productID) != nil else { continue }
             activeJWS = entitlement.jwsRepresentation
+            activeProductID = txn.productID
         }
-        if let activeJWS {
+        if let activeJWS, let activeProductID {
             do {
-                try await service.verify(signedTransaction: activeJWS)
+                try await service.verify(signedTransaction: activeJWS, productID: activeProductID)
                 await onEntitlementChange()
             } catch {
                 purchaseError = (error as? LocalizedError)?.errorDescription

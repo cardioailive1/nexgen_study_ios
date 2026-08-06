@@ -12,6 +12,7 @@ struct UserEntity: Codable, Equatable, Identifiable {
     let trialEndsAt: Date?
     let dailyUsageCount: Int?
     let totalGenerations: Int?
+    let subscriptionStatus: String
     
     /*
     (lldb) po try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any]

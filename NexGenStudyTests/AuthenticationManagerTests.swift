@@ -2,6 +2,7 @@ import XCTest
 @testable import NexGenStudy
 
 private final class MockAuthService: AuthAPIServicing {
+    
     var loginOutcomes: [LoginOutcome] = []
     var loginError: Error?
     private(set) var loginCalls: [(email: String, password: String, mfaCode: String?)] = []
@@ -16,6 +17,8 @@ private final class MockAuthService: AuthAPIServicing {
         if let loginError { throw loginError }
         return loginOutcomes.isEmpty ? .mfaRequired : loginOutcomes.removeFirst()
     }
+    
+    func signInWithApple(identityToken: String, nonce: String, fullName: String?, email: String?) async throws -> NexGenStudy.LoginOutcome { return loginOutcomes.removeFirst() }
 
     func logout() async throws {}
     func forgotPassword(email: String) async throws {}
@@ -30,7 +33,7 @@ private final class MockAuthService: AuthAPIServicing {
 private func makeUser(plan: Plan = .trial, mfa: Bool = false) -> UserEntity {
     UserEntity(id: "u1", email: "a@b.com", fullName: "Alex", plan: plan,
                mfaEnabled: mfa, emailVerified: nil, trialEndsAt: nil,
-               dailyUsageCount: nil, totalGenerations: nil)
+               dailyUsageCount: nil, totalGenerations: nil, subscriptionStatus: "Active")
 }
 
 @MainActor

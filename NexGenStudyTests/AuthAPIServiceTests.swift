@@ -44,7 +44,7 @@ final class AuthAPIServiceTests: XCTestCase {
         XCTAssertEqual(outcome, .session(
             user: UserEntity(id: "u1", email: "a@b.com", fullName: "Alex", plan: .trial,
                              mfaEnabled: false, emailVerified: nil, trialEndsAt: nil,
-                             dailyUsageCount: nil, totalGenerations: nil),
+                             dailyUsageCount: nil, totalGenerations: nil, subscriptionStatus: "Active"),
             accessToken: "tok"))
     }
 
