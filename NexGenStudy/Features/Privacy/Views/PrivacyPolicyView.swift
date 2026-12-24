@@ -25,7 +25,8 @@ struct PrivacyPolicyView: View {
             .background(AppColor.backgroundGradient.ignoresSafeArea())
             .navigationTitle("Privacy")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Close") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Close") { dismiss() }.foregroundStyle(AppColor.cyan) } }
+            .brandNavigationBar(showsThemeToggle: false)
             .task { await load() }
         }
     }

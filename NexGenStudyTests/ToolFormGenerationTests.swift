@@ -25,10 +25,47 @@ final class ToolFormGenerationTests: XCTestCase {
         return try! JSONDecoder().decode(SubTool.self, from: Data(json.utf8))
     }
 
+    private func isolatedStore() -> SavedOutputStore {
+        let suite = "ToolFormGenerationTests.\(UUID().uuidString)"
+        return SavedOutputStore(defaults: UserDefaults(suiteName: suite)!)
+    }
+
+    func testSuccessfulGenerationIsSavedToHistory() async {
+        let store = isolatedStore()
+        let service = StubAIService()
+        service.result = GenerationResult(tool: "notes", subTool: "from-text", body: "# Title\nBody", xai: "")
+        let vm = ToolFormViewModel(subTool: subTool(), service: service, history: store)
+        vm.values["topic"] = "WW2"
+
+        await vm.generate(tool: "notes")
+
+        XCTAssertEqual(store.all().count, 1)
+        XCTAssertEqual(store.all().first?.tool, "notes")
+    }
+
+    func testClinicalGenerationIsNotSavedToHistory() async {
+        let store = isolatedStore()
+        let service = StubAIService()
+        service.result = GenerationResult(tool: "clinical", subTool: "from-text", body: "Body", xai: "")
+        let vm = ToolFormViewModel(subTool: subTool(), service: service, history: store)
+        vm.values["topic"] = "Care plan"
+
+        await vm.generate(tool: "clinical")
+
+        XCTAssertNotNil(vm.result)
+        XCTAssertTrue(store.all().isEmpty)
+    }
+
+    func testPrefillFillsTheFirstTextField() {
+        let vm = ToolFormViewModel(subTool: subTool(), prefill: "Photosynthesis", service: StubAIService(),
+                                   history: isolatedStore())
+        XCTAssertEqual(vm.values["topic"], "Photosynthesis")
+    }
+
     func testGenerateSendsBuiltPromptAndSystemThenPublishesResult() async {
         let service = StubAIService()
         service.result = GenerationResult(tool: "notes", subTool: "from-text", body: "Body", xai: "X")
-        let vm = ToolFormViewModel(subTool: subTool(), service: service)
+        let vm = ToolFormViewModel(subTool: subTool(), service: service, history: isolatedStore())
         vm.values["topic"] = "WW2"
 
         await vm.generate(tool: "notes")
@@ -46,7 +83,7 @@ final class ToolFormGenerationTests: XCTestCase {
         // the upgrade wall instead (see ToolFormGateTests).
         let service = StubAIService()
         service.error = NetworkError.server(status: 500, message: "The server ran into a problem.")
-        let vm = ToolFormViewModel(subTool: subTool(), service: service)
+        let vm = ToolFormViewModel(subTool: subTool(), service: service, history: isolatedStore())
         vm.values["topic"] = "WW2"
 
         await vm.generate(tool: "notes")

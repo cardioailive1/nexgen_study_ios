@@ -4,6 +4,10 @@ import SwiftUI
 @main
 struct NexGenStudyApp: App {
     @StateObject private var appState = AppState()
+    /// Navy by default; flipped by `ThemeToggleButton` and the Appearance setting.
+    @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.navy.rawValue
+
+    private var theme: AppTheme { AppTheme(rawValue: themeRaw) ?? .navy }
 
     var body: some Scene {
         WindowGroup {
@@ -11,7 +15,7 @@ struct NexGenStudyApp: App {
                 .environmentObject(appState)
                 .environmentObject(appState.authManager)
                 .environmentObject(DIContainer.shared.subscriptions)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(theme.colorScheme)
                 .tint(AppColor.accent)
         }
     }

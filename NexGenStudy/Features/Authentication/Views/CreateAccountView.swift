@@ -47,7 +47,7 @@ struct CreateAccountView: View {
             .tint(AppColor.accent)
 
             PrimaryButton(
-                title: "Create Free Account",
+                title: "Create account",
                 isLoading: viewModel.isSubmitting,
                 isEnabled: viewModel.canSubmit
             ) {

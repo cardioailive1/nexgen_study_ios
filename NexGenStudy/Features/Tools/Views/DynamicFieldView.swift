@@ -10,10 +10,17 @@ struct DynamicFieldView: View {
     @State private var importNote: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            Text(field.label.uppercased())
-                .font(AppFont.caption())
-                .foregroundStyle(AppColor.dim)
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(spacing: 4) {
+                Text(field.label)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(AppColor.text)
+                if field.optional {
+                    Text("(optional)")
+                        .font(.system(size: 13))
+                        .foregroundStyle(AppColor.muted)
+                }
+            }
 
             switch field.type {
             case .text:
@@ -32,10 +39,17 @@ struct DynamicFieldView: View {
             Button {
                 importing = true
             } label: {
-                Label("Attach file", systemImage: "paperclip")
-                    .font(AppFont.caption())
+                Label("Attach a PDF or text file", systemImage: "paperclip")
+                    .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(AppColor.accent)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 44)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
+                            .strokeBorder(AppColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    )
             }
+            .buttonStyle(.plain)
             if let importNote {
                 Text(importNote)
                     .font(AppFont.caption())
@@ -75,10 +89,11 @@ struct DynamicFieldView: View {
                     .font(.caption)
                     .foregroundStyle(AppColor.muted)
             }
-            .padding(Spacing.md)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 48)
             .background(AppColor.panel)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.sm))
-            .overlay(RoundedRectangle(cornerRadius: Radius.sm).stroke(AppColor.border, lineWidth: 1))
+            .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(AppColor.lift, lineWidth: 1))
         }
     }
 
@@ -98,17 +113,18 @@ struct DynamicFieldView: View {
                 .padding(Spacing.sm)
         }
         .background(AppColor.panel)
-        .clipShape(RoundedRectangle(cornerRadius: Radius.sm))
-        .overlay(RoundedRectangle(cornerRadius: Radius.sm).stroke(AppColor.border, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(AppColor.lift, lineWidth: 1))
     }
 
     private func styledInput<V: View>(@ViewBuilder _ input: () -> V) -> some View {
         input()
             .font(AppFont.body())
             .foregroundStyle(AppColor.text)
-            .padding(Spacing.md)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 48)
             .background(AppColor.panel)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.sm))
-            .overlay(RoundedRectangle(cornerRadius: Radius.sm).stroke(AppColor.border, lineWidth: 1))
+            .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(AppColor.lift, lineWidth: 1))
     }
 }

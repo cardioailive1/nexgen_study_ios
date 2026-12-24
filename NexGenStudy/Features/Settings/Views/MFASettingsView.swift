@@ -28,7 +28,8 @@ struct MFASettingsView: View {
             .background(AppColor.backgroundGradient.ignoresSafeArea())
             .navigationTitle("Two-Factor Auth")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.foregroundStyle(AppColor.cyan) } }
+            .brandNavigationBar(showsThemeToggle: false)
         }
     }
 

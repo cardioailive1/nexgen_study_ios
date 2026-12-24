@@ -12,6 +12,7 @@ struct SettingsView: View {
     @State private var showMFA = false
     @State private var shareItem: ShareItem?
     @State private var exportError: String?
+    @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.navy.rawValue
 
     private let compliance = ComplianceAPIService()
 
@@ -20,6 +21,7 @@ struct SettingsView: View {
             List {
                 profileSection
                 billingSection
+                appearanceSection
                 usageSection
                 securitySection
                 privacySection
@@ -27,8 +29,10 @@ struct SettingsView: View {
                 accountSection
             }
             .scrollContentBackground(.hidden)
-            .background(AppColor.backgroundGradient.ignoresSafeArea())
-            .navigationTitle("Settings")
+            .background(AppColor.background.ignoresSafeArea())
+            .navigationTitle("Account")
+            .navigationBarTitleDisplayMode(.inline)
+            .brandNavigationBar()
             .sheet(isPresented: $showUpgrade) { UpgradeWallView(message: nil) }
             .sheet(isPresented: $showPrivacy) { PrivacyPolicyView() }
             .sheet(isPresented: $showDelete) { DeleteAccountView() }
@@ -45,34 +49,44 @@ struct SettingsView: View {
 
     private var profileSection: some View {
         Section {
-            VStack(spacing: Spacing.sm) {
+            HStack(spacing: 14) {
                 Text(initials)
-                    .font(AppFont.title())
-                    .foregroundStyle(AppColor.background)
-                    .frame(width: 76, height: 76)
-                    .background(AppColor.accentGradient)
+                    .font(.system(size: 20, weight: .heavy))
+                    .foregroundStyle(AppColor.onCyan)
+                    .frame(width: 56, height: 56)
+                    .background(AppColor.cyan)
                     .clipShape(Circle())
-                Text(authManager.currentUser?.fullName ?? "—")
-                    .font(AppFont.headline()).foregroundStyle(AppColor.text)
-                Text(authManager.currentUser?.email ?? "")
-                    .font(AppFont.caption()).foregroundStyle(AppColor.muted)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(authManager.currentUser?.fullName ?? "—")
+                        .font(.system(size: 17, weight: .bold)).foregroundStyle(AppColor.text)
+                    Text(authManager.currentUser?.email ?? "")
+                        .font(.system(size: 13)).foregroundStyle(AppColor.muted)
+                }
+                Spacer(minLength: 0)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, Spacing.sm)
+            .padding(.vertical, Spacing.xs)
         }
-        .listRowBackground(Color.clear)
+        .listRowBackground(AppColor.surface)
     }
 
     // MARK: - Plans & Billing
 
     private var billingSection: some View {
-        Section("Plans & Billing") {
-            HStack {
-                Text("Current plan")
-                Spacer()
+        Section {
+            VStack(alignment: .leading, spacing: 6) {
+                Eyebrow(text: "Current plan", color: AppColor.cyan)
                 Text("\((subscriptions.currentPlan ?? authManager.currentUser?.plan)?.displayName ?? "—") plan")
-                    .foregroundStyle(AppColor.accent)
+                    .font(.system(size: 22, weight: .heavy))
+                    .foregroundStyle(.white)
+                Text("\(authManager.currentUser?.totalGenerations ?? 0) generations so far")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Color(hex: 0xB9DCEB))
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, Spacing.sm)
+            .listRowBackground(
+                LinearGradient(colors: [AppColor.navyRaised, AppColor.navy], startPoint: .topLeading, endPoint: .bottomTrailing)
+            )
             renewalRow
             Button { showUpgrade = true } label: {
                 Label("Change plan", systemImage: "arrow.up.right.square")
@@ -83,6 +97,8 @@ struct SettingsView: View {
             Button { Task { await subscriptions.restore() } } label: {
                 Label("Restore Purchases", systemImage: "arrow.clockwise")
             }
+        } header: {
+            Text("Plans & Billing")
         }
         .tint(AppColor.accent)
         .foregroundStyle(AppColor.text)
@@ -113,6 +129,23 @@ struct SettingsView: View {
         let date = r.expirationDate.map { $0.formatted(.dateTime.month(.abbreviated).day().year()) } ?? "—"
         if let pending = r.pendingPlan { return "\(pending.displayName), \(date)" }
         return date
+    }
+
+    // MARK: - Appearance
+
+    private var appearanceSection: some View {
+        Section {
+            Picker("Theme", selection: $themeRaw) {
+                Text("Navy").tag(AppTheme.navy.rawValue)
+                Text("Light").tag(AppTheme.light.rawValue)
+            }
+            .pickerStyle(.segmented)
+            .listRowBackground(AppColor.surface)
+        } header: {
+            Text("Appearance")
+        } footer: {
+            Text("You can also switch with the sun and moon button at the top of any screen.")
+        }
     }
 
     // MARK: - Usage
