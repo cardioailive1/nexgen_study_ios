@@ -10,35 +10,39 @@ struct PlanCardView: View {
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                HStack {
+                HStack(alignment: .firstTextBaseline) {
                     Text(product.displayName)
-                        .font(AppFont.headline())
+                        .font(.system(size: 18, weight: .heavy))
                         .foregroundStyle(AppColor.text)
                     if isCurrent {
-                        Label("SELECTED", systemImage: "checkmark.circle.fill")
-                            .labelStyle(.titleAndIcon)
-                            .font(AppFont.caption())
-                            .foregroundStyle(AppColor.accent)
+                        Text("Current plan")
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(AppColor.onCyan)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(AppColor.cyan)
+                            .clipShape(Capsule())
                     }
                     Spacer()
                     Text(product.displayPrice)
-                        .font(AppFont.headline())
-                        .foregroundStyle(AppColor.accent)
+                        .font(.system(size: 20, weight: .heavy))
+                        .foregroundStyle(AppColor.text)
                 }
                 Text(product.description)
-                    .font(AppFont.caption())
+                    .font(.system(size: 14))
                     .foregroundStyle(AppColor.dim)
                     .multilineTextAlignment(.leading)
             }
-            .padding(Spacing.lg)
+            .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(AppColor.surface)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
+            .background(isCurrent ? AppColor.accentSoft : AppColor.surface)
+            .clipShape(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: Radius.lg)
-                    .stroke(isCurrent ? AppColor.accent : AppColor.border,
-                            lineWidth: isCurrent ? 2 : 1)
+                RoundedRectangle(cornerRadius: Radius.lg, style: .continuous)
+                    .strokeBorder(isCurrent ? AppColor.cyan : AppColor.borderMid,
+                                  lineWidth: isCurrent ? 2 : 1)
             )
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(isCurrent)

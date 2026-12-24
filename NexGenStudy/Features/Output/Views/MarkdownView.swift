@@ -20,35 +20,36 @@ struct MarkdownView: View {
         let trimmed = line.trimmingCharacters(in: .whitespaces)
         if trimmed.hasPrefix("### ") {
             Text(String(trimmed.dropFirst(4)))
-                .font(AppFont.headline())
+                .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(AppColor.text)
-                .padding(.top, Spacing.xs)
+                .padding(.top, Spacing.sm)
         } else if trimmed.hasPrefix("## ") {
             Text(String(trimmed.dropFirst(3)))
-                .font(AppFont.title())
-                .foregroundStyle(AppColor.accent)
-                .padding(.top, Spacing.sm)
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(AppColor.text)
+                .padding(.top, Spacing.md)
         } else if trimmed.hasPrefix("# ") {
             Text(String(trimmed.dropFirst(2)))
-                .font(AppFont.largeTitle())
+                .font(.system(size: 22, weight: .heavy))
                 .foregroundStyle(AppColor.text)
-                .padding(.top, Spacing.sm)
         } else if trimmed.hasPrefix("- ") || trimmed.hasPrefix("* ") {
             HStack(alignment: .top, spacing: Spacing.sm) {
                 Circle()
-                    .fill(AppColor.accent)
+                    .fill(AppColor.cyan)
                     .frame(width: 5, height: 5)
                     .padding(.top, 7)
                 Text(MarkdownInline.attributed(String(trimmed.dropFirst(2))))
                     .font(AppFont.body())
-                    .foregroundStyle(AppColor.dim)
+                    .foregroundStyle(AppColor.body)
+                    .lineSpacing(3)
             }
         } else if trimmed.isEmpty {
             Spacer().frame(height: 2)
         } else {
             Text(MarkdownInline.attributed(trimmed))
                 .font(AppFont.body())
-                .foregroundStyle(AppColor.dim)
+                .foregroundStyle(AppColor.body)
+                .lineSpacing(3)
         }
     }
 }

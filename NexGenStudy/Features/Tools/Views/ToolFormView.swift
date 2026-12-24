@@ -1,18 +1,16 @@
 import SwiftUI
 
-/// Renders a subtool's input form from its catalog fields. Generation is wired
-/// in P3 — the Generate button here is a placeholder that will call the real
-/// AI service once it exists.
+/// The input form for one sub-tool, with Generate pinned to the bottom.
 struct ToolFormView: View {
     let tool: Tool
     let subTool: SubTool
 
     @StateObject private var viewModel: ToolFormViewModel
 
-    init(tool: Tool, subTool: SubTool) {
+    init(tool: Tool, subTool: SubTool, prefill: String? = nil) {
         self.tool = tool
         self.subTool = subTool
-        _viewModel = StateObject(wrappedValue: ToolFormViewModel(subTool: subTool))
+        _viewModel = StateObject(wrappedValue: ToolFormViewModel(subTool: subTool, prefill: prefill))
     }
 
     var body: some View {
@@ -28,23 +26,38 @@ struct ToolFormView: View {
                 if viewModel.promptTooLong {
                     InlineErrorBanner(message: "That input is too long. Please shorten it.")
                 }
-
-                PrimaryButton(title: "Generate",
-                              isLoading: viewModel.isGenerating,
-                              isEnabled: viewModel.canGenerate && !viewModel.promptTooLong) {
-                    Task { await viewModel.generate(tool: tool.id) }
+                if tool.id == "clinical" {
+                    Label("Nursing & Medicine answers aren't saved to History, to protect patient details.",
+                          systemImage: "lock.shield")
+                        .font(AppFont.caption())
+                        .foregroundStyle(AppColor.muted)
                 }
             }
             .padding(Spacing.lg)
         }
-        .background(AppColor.backgroundGradient.ignoresSafeArea())
-        .navigationTitle(subTool.label)
-        .navigationBarTitleDisplayMode(.inline)
+        .scrollDismissesKeyboard(.interactively)
+        .background(AppColor.background)
+        .bottomActionBar {
+            PrimaryButton(title: generateTitle,
+                          isLoading: viewModel.isGenerating,
+                          isEnabled: viewModel.canGenerate && !viewModel.promptTooLong) {
+                Task { await viewModel.generate(tool: tool.id) }
+            }
+        }
         .navigationDestination(item: $viewModel.result) { result in
             OutputRouterView(result: result)
         }
         .sheet(isPresented: $viewModel.showUpgradeWall) {
             UpgradeWallView(message: "This tool needs a higher plan, or you've hit today's limit.")
+        }
+    }
+
+    private var generateTitle: String {
+        switch tool.id {
+        case "essay": return "Generate essay"
+        case "flash": return "Make flashcards"
+        case "slides": return "Build slides"
+        default: return "Generate"
         }
     }
 

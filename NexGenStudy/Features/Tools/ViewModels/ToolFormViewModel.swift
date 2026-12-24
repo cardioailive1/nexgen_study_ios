@@ -11,9 +11,20 @@ final class ToolFormViewModel: ObservableObject {
 
     private let service: AIServicing
 
-    init(subTool: SubTool, service: AIServicing = AIAPIService()) {
+    /// History is kept on the device. Nursing & Medicine prompts carry patient
+    /// details, so their answers are never saved (the same rule as the web app).
+    static let toolsNotSavedToHistory: Set<String> = ["clinical"]
+
+    private let history: SavedOutputStore?
+
+    /// - Parameter prefill: text typed on Home; goes into the first text field.
+    init(subTool: SubTool,
+         prefill: String? = nil,
+         service: AIServicing = AIAPIService(),
+         history: SavedOutputStore? = nil) {
         self.subTool = subTool
         self.service = service
+        self.history = history
         var seed: [String: String] = [:]
         for field in subTool.fields {
             if field.type == .select, let first = field.options?.first {
@@ -21,6 +32,10 @@ final class ToolFormViewModel: ObservableObject {
             } else {
                 seed[field.id] = ""
             }
+        }
+        if let prefill, !prefill.isEmpty,
+           let target = subTool.fields.first(where: { $0.type != .select }) {
+            seed[target.id] = prefill
         }
         self.values = seed
     }
@@ -44,10 +59,14 @@ final class ToolFormViewModel: ObservableObject {
         isGenerating = true
         defer { isGenerating = false }
         do {
-            result = try await service.generate(
+            let generated = try await service.generate(
                 tool: tool, subTool: subTool.id,
                 prompt: builtPrompt(), system: subTool.system
             )
+            if !Self.toolsNotSavedToHistory.contains(tool) {
+                (history ?? DIContainer.shared.savedStore).save(generated)
+            }
+            result = generated
         } catch let net as NetworkError {
             switch net {
             case .upgradeRequired, .rateLimited:

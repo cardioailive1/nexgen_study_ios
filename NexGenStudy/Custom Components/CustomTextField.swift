@@ -13,10 +13,10 @@ struct CustomTextField: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
+        VStack(alignment: .leading, spacing: 7) {
             Text(title)
-                .font(AppFont.caption())
-                .foregroundStyle(AppColor.dim)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(AppColor.text)
 
             TextField("", text: $text,
                       prompt: Text(placeholder).foregroundColor(AppColor.muted))
@@ -26,12 +26,12 @@ struct CustomTextField: View {
                 .textContentType(contentType)
                 .focused($focused)
                 .padding(.horizontal, Spacing.lg)
-                .padding(.vertical, Spacing.md + 2)
+                .frame(minHeight: 50)
                 .background(AppColor.panel)
                 .clipShape(RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
-                        .strokeBorder(focused ? AppColor.accent : AppColor.lift, lineWidth: 1)
+                        .strokeBorder(focused ? AppColor.cyan : AppColor.lift, lineWidth: focused ? 1.5 : 1)
                 )
                 .animation(.easeInOut(duration: 0.15), value: focused)
 

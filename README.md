@@ -9,9 +9,21 @@ the same API the web app uses. iOS 17+, Swift 5, no third-party dependencies.
 Ten AI study tools (notes, essays, lectures, research, presentations, flashcards,
 citations, NexGen Notebook, STEM, nursing/medicine) rendered from a bundled data
 catalog, generated against the backend, with an Explainable-AI panel, flip-deck
-flashcards, PDF/Word/PowerPoint export, PDF/text file import, offline saved
-outputs, StoreKit subscriptions verified server-side, and a full settings screen
+flashcards, PDF/Word/PowerPoint export, PDF/text file import, an automatic
+on-device History (Nursing & Medicine is never saved), StoreKit subscriptions verified server-side, and a full settings screen
 (MFA, privacy, GDPR export, in-app account deletion).
+
+## Design
+
+The UI follows the Corverxis brand: navy `#001A30` and logo cyan `#00C8FF`, with
+the nested-hexagon mark drawn in code (`NexGenLogoMark`). Users can switch
+between **Navy** (dark) and **Light** with the sun/moon button in any top bar or
+under Account → Appearance; the choice is stored in `@AppStorage("ns_theme")`.
+Navigation and tab bars stay navy in both themes. Colours are dynamic, so every
+`AppColor` token adapts automatically (`DesignTokens/ColorPalette.swift`).
+
+Tabs: **Home** (ask box that routes to the right tool, recent work, quick tools),
+**Tools**, **History** and **Account**.
 
 ## Build & test
 
@@ -35,18 +47,19 @@ you exercise the subscription UI in the simulator.
 NexGenStudy/
   App/          entry point, AppState, splash, root router, MainTabView
   Constants/    AppConfig, APIEndpoints, AppConstants
-  DesignTokens/ colours (from the web CSS palette), type, spacing, radius
+  DesignTokens/ brand colours (navy/light), theme, type, spacing, radius
   Core/         DI container, extensions, helpers (Keychain, ZipArchive,
                 PromptTemplate, DocumentTextExtractor, QRCodeGenerator)
   Networking/   APIClient (single-flight 401 refresh), endpoint builder,
                 Auth / AI / Subscription / Compliance services
   Domain/       Plan, UserEntity
-  Custom Components/  buttons, fields, logo, inline error banner
+  Custom Components/  buttons, fields, logo, brand components, error banner
   Features/
     Authentication/  sign in / up, MFA, password reset
-    Tools/           catalog models + store, grid, subtool list, dynamic form
+    Home/            Home tab and the ask-box router
+    Tools/           catalog models + store, tool list, tool workspace, dynamic form
     Output/          generation result, markdown, XAI, flashcards, exporters
-    Saved/           offline saved outputs + Saved tab
+    Saved/           on-device history store + History tab
     Subscription/    StoreKit manager, entitlement, upgrade wall
     Settings/        full settings, MFA management
     Privacy/         privacy policy, delete account, AI consent

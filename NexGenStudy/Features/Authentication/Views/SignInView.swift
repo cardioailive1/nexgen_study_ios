@@ -27,7 +27,7 @@ struct SignInView: View {
             )
 
             PrimaryButton(
-                title: "Sign In",
+                title: "Sign in",
                 isLoading: viewModel.isSubmitting,
                 isEnabled: viewModel.canSubmit
             ) {

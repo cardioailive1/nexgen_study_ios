@@ -65,38 +65,38 @@ struct UpgradeWallView: View {
                 }
                 .padding(Spacing.lg)
             }
-            .background(AppColor.backgroundGradient.ignoresSafeArea())
+            .background(AppColor.background.ignoresSafeArea())
             .navigationTitle(isBlocking ? "Choose a Plan" : "Change Plan")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if !isBlocking {
-                    ToolbarItem(placement: .topBarTrailing) { Button("Close") { dismiss() } }
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Close") { dismiss() }.foregroundStyle(AppColor.cyan)
+                    }
                 }
             }
+            .brandNavigationBar()
             .interactiveDismissDisabled(isBlocking)
             .task { await subscriptions.loadProducts() }
         }
     }
 
-    @ViewBuilder
     private var header: some View {
-        if isBlocking {
-            VStack(spacing: Spacing.sm) {
-                Text("SUBSCRIPTION REQUIRED")
-                    .font(AppFont.caption())
-                    .tracking(2)
-                    .foregroundStyle(AppColor.accent)
-                Text("Subscribe to start studying")
-                    .font(AppFont.title())
-                    .foregroundStyle(AppColor.text)
-                    .multilineTextAlignment(.center)
-                Text("NexGen Study needs an active plan. Pick one below to continue.")
-                    .font(AppFont.callout())
-                    .foregroundStyle(AppColor.dim)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(.bottom, Spacing.sm)
+        VStack(spacing: Spacing.sm) {
+            NexGenLogoMark(size: 56, glow: true)
+            Eyebrow(text: isBlocking ? "Subscription required" : "NexGen Study plans")
+            Text(isBlocking ? "Subscribe to start studying" : "Study with more power")
+                .font(.system(size: 26, weight: .heavy))
+                .foregroundStyle(AppColor.text)
+                .multilineTextAlignment(.center)
+            Text(isBlocking
+                 ? "NexGen Study needs an active plan. Pick one below to continue."
+                 : "Every plan uses NexGen Pro and saves your work to History.")
+                .font(AppFont.callout())
+                .foregroundStyle(AppColor.dim)
+                .multilineTextAlignment(.center)
         }
+        .padding(.bottom, Spacing.sm)
     }
 
     /// Shown only when the user already subscribes: explains when a plan switch
